@@ -1,46 +1,23 @@
 **General Description:**
 
-This website is a personal project by Alejandro Aranda, part of Mappuzzle, an educational and cultural game that allows users to explore and learn about history and geography through maps. This is an educational and cultural experiment through photography by Jean Laurent, the French photographer based in Spain who took 7 snapshots to form a large panorama of the river and its surroundings. All images and texts used are in the public domain or owned by the author. The application does not collect or share personal information from users and does not contain third-party ads. If you have any questions or concerns about our privacy policy, please do not hesitate to contact us through our contact form.
+This website (`sevilla360.mappuzzle.xyz`) is an educational and cultural project by Alejandro Aranda, part of the MapPuzzle ecosystem. It presents in a 360° panoramic viewer the historic photographs taken by Jean Laurent around 1870 showing Seville and the Guadalquivir river. The application contains no ads and requires no sign-up.
 
-**1. Privacy Policy:**
+**1. Privacy Policy & Analytics:**
 
-At MapPuzzle, we take our users' privacy very seriously. This privacy policy aims to provide transparency about how we handle user data in our application.
-
-- **Data Collection:** MapPuzzle does not collect or request any personal information from users. We do not collect names, email addresses, phone numbers, or any other information that could personally identify a user.
-
-- **Data Use:** The data used in MapPuzzle is exclusively to enhance the user experience in the game. This data includes game progress, completed puzzle pieces, user preferences, and other data related to the user's interaction with the application, which will only be stored locally on the user's device.
-
-- **Data Sharing:** At MapPuzzle, we do not share any user data with third parties. All server data is read-only and is not shared with advertisers, business partners, or any other external entity.
-
-- **Data Security:** We take comprehensive measures to protect our users' data. We use industry-standard security protocols to ensure the integrity and confidentiality of the information collected.
-
-- **Changes to the Privacy Policy:** We reserve the right to make changes to this privacy policy at any time. Any significant changes will be communicated through an update in the application.
-
-- **Contact:** If you have any questions or concerns about our privacy policy, please do not hesitate to contact us through [our Contact Form](https://aaranda.es/contactar/).
-
-We hope this privacy policy provides clarity on how we handle user data in MapPuzzle. We are committed to ensuring our users' privacy and security at all times.
+- **Data Collection:** We do not collect or request names, email addresses, or any personal information that could identify a user.
+- **Cookieless Analytics:** To measure visits in aggregate, this site uses **MapPuzzle Analytics** (`panel.mappuzzle.xyz`), a self-hosted system located in the European Union that operates completely **without cookies** and never stores IP addresses on disk (the IP address is used only ephemerally in memory to estimate the approximate country and compute a daily anonymous hash with a rotating key deleted every 48 hours).
+- **Data Sharing:** We do not share or transfer any data to third parties, advertisers, or external analytics providers.
+- **Contact:** For any privacy question, please contact `alejandro@aaranda.es` or use the contact page at [aaranda.es/en/contact](https://aaranda.es/en/contact/).
 
 **2. Ads:**
 
-We confirm that our application does not contain any ads. Since our primary goal is to provide an educational experience without distractions, we have chosen not to include any ads in our application.
+This application contains no advertisements of any kind.
 
-**3. Access to the Application:**
+**3. Cookies:**
 
-Our application mappuzzle.xyz is a map puzzle game that does not require any registration or special access. It is a completely free and educational application that users can enjoy without needing to provide personal information. Therefore, we have not provided special access instructions.
-
-**4. Parental Consent:**
-
-We assume that users of our application are over 13 years old and can use the application independently. Since we do not collect personal information from users, we do not require parental consent to use our application. However, if you have any questions or concerns about your children's privacy, please do not hesitate to contact us.
-
-**5. Cookies:**
-
-Cookies are small text files stored on the user's device to enhance the browsing experience. At MapPuzzle, we do not use cookies to track users or collect personal information. The cookies we use are strictly necessary for the application's operation and do not collect personally identifiable information. They only store session data to improve the user experience, such as completed puzzle pieces, game progress, etc., and are only used on the user's device, without being shared with third parties.
-
-**6. Third-Party APIs:**
-
-MapPuzzle uses the Wikipedia API to provide additional information about the places and regions represented in the puzzles. The Wikipedia API is a public service that provides educational and cultural information to users. We do not collect or share personal information from users through the Wikipedia API.
+We do not use analytics, tracking, or advertising cookies. Only strictly functional UI preferences (such as language or view mode) may be kept locally in your browser and are never shared with third parties.
 
 Sincerely,
 
-Alejandro Aranda,
-Developer of MapPuzzle
+Alejandro Aranda
+Developer of MapPuzzle / Sevilla 360
