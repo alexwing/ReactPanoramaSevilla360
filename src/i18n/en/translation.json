@@ -1,44 +1,77 @@
 {
   "topMenu": {
-    "title": "Seville, around 1870 (J. Laurent)",
-    "wikiInfo": "Wiki Info",
-    "dark": "Dark Theme",
-    "light": "Light Theme",
+    "title": "Seville, around 1866",
+    "author": "Panorama by Jean Laurent, seen from Triana",
+    "dark": "Dark theme",
+    "light": "Light theme",
     "about": "About",
-    "refocus": "Refocus",
-    "fullscreen": "Fullscreen",
-    "pois": "Points of interest",
-    "resetView": "Reset View"
-  },
-  "ConfirmDialog": {
-    "yes": "Yes",
-    "no": "No"
+    "fullscreen": "Full screen",
+    "exitFullscreen": "Exit full screen",
+    "pois": "Places",
+    "resetView": "Back to the initial view",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
   },
   "info": {
-    "share": "Share Seville, around 1870 (Jean Laurent)",
-    "quote": "Seville, around 1870 (Jean Laurent) is an experimental website, a 360-degree panorama viewer of the city of Seville in the 19th century.",
+    "share": "Share Seville, around 1866 (Jean Laurent)",
+    "quote": "Seville, around 1866 (Jean Laurent) is an experimental website, a 360-degree panorama viewer of the city of Seville in the 19th century.",
     "caption1": "General view from Triana, J.Laurent",
     "caption2": "View from the Torre del Oro, J.Laurent",
     "moreInfo": " More info in:",
     "github": "The project repository can be found at"
   },
   "wikiInfo": {
-    "title": "Wikipedia Article for",
     "notFound": "No data found in Wikipedia"
   },
   "common": {
     "loading": "Loading...",
     "share": {
-      "title": "Seville, around 1870 (Jean Laurent)",
+      "title": "Seville, around 1866 (Jean Laurent)",
       "subtitle": "Panorama viewer",
-      "hashtag": "panorama, Seville, 1870, Jean Laurent, 360, history, education, culture, heritage, tourism"
+      "hashtag": "panorama, Seville, 1866, Jean Laurent, 360, history, education, culture, heritage, tourism"
     },
     "donate": "Donate",
-    "privacy": "privacy policy"
+    "privacy": "Privacy policy",
+    "close": "Close"
   },
   "scene": {
     "original": "Original",
-    "bn": "Black and White",
-    "color": "Color"
+    "bn": "Black and white",
+    "color": "Colour"
+  },
+  "compare": {
+    "past": "Around 1866",
+    "today": "Today",
+    "slider": "From around 1866 to today",
+    "mode": "Comparison mode",
+    "curtain": "Curtain",
+    "fade": "Fade"
+  },
+  "strip": {
+    "label": "Heading, in degrees from north",
+    "n": "N",
+    "ne": "NE",
+    "e": "E",
+    "se": "SE"
+  },
+  "radar": {
+    "toggle": "Map",
+    "label": "Map seen from above, with the photographer's position and the viewing direction",
+    "north": "N",
+    "expand": "Enlarge the map",
+    "shrink": "Shrink the map",
+    "river": "Guadalquivir"
+  },
+  "dock": {
+    "label": "Panorama controls",
+    "scenes": "Version of the old photograph"
+  },
+  "place": {
+    "past": "No longer standing",
+    "close": "Close",
+    "nav": "Other places",
+    "external": "This place is described on an external page, in Spanish.",
+    "readAt": "Read it on {{site}}",
+    "readWikipedia": "Read the article on Wikipedia (CC BY-SA)"
   }
 }

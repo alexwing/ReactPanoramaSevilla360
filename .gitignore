@@ -31,3 +31,6 @@ yarn-debug.log*
 yarn-error.log*
 .eslintcache
 
+
+# imágenes que genera comparar/preparar.py
+/comparar/datos

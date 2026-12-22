@@ -1,149 +1,126 @@
 import "bootstrap/dist/css/bootstrap.min.css";
-import React, { useState, useMemo } from "react";
-import MenuTop from "./components/MenuTop/MenuTop";
-import Panorama from "./components/Panorama";
-import "./styles/MapPuzzle.css";
-import "./styles/responsive.css";
-import { Container } from "react-bootstrap";
-import { PanoramaMultiRes } from "./models/Interfaces";
+import "./styles/app.css";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import Info from "./components/Info";
+import Panorama from "./components/Panorama";
+import CompareLine from "./compare/CompareLine";
+import { getCompare, setCompare } from "./compare/compareStore";
+import type { PanoramaMultiRes } from "./models/Interfaces";
+import panoramas from "./panoramas.json";
+import Dock from "./ui/Dock";
+import PlacePanel from "./ui/PlacePanel";
+import Radar from "./ui/Radar";
+import TopBar from "./ui/TopBar";
+import { usePlaces } from "./ui/places";
+import { getView, goTo } from "./viewer";
 
-const panoramaTileVersion = "20260531-nona";
+const toMultiRes = (id: string, key: string, title: string, view: keyof typeof panoramas): PanoramaMultiRes => {
+  const { version, ...size } = panoramas[view];
+  return {
+    id,
+    key,
+    title,
+    ...size,
+    path: "/%l/%s%y_%x",
+    fallbackPath: "/fallback/%s",
+    extension: `jpg?v=${version}`,
+    tileResolution: 512,
+  };
+};
 
-const Main = () => {
-  const { t, i18n } = useTranslation();
+const todayMultiRes = toMultiRes("today", "scene_today", "", "hoy");
 
-  const multiRes = useMemo(
-    () =>
-      [
-        {
-          id: "1",
-          title: t("scene.color"),
-          key: "scene_color",
-          basePath: "./360photo",
-          path: "/%l/%s%y_%x",
-          fallbackPath: "/fallback/%s",
-          extension: `jpg?v=${panoramaTileVersion}`,
-          tileResolution: 512,
-          maxLevel: 6,
-          cubeResolution: 11456,
-        },
-        {
-          id: "2",
-          title: t("scene.bn"),
-          key: "scene_bn",
-          basePath: "./360photoBN",
-          path: "/%l/%s%y_%x",
-          fallbackPath: "/fallback/%s",
-          extension: "jpg",
-          tileResolution: 512,
-          maxLevel: 6,
-          cubeResolution: 11456,
-        },
-        {
-          id: "3",
-          title: t("scene.original"),
-          key: "scene_original",
-          basePath: "./360photoOriginal",
-          path: "/%l/%s%y_%x",
-          fallbackPath: "/fallback/%s",
-          extension: "jpg",
-          tileResolution: 512,
-          maxLevel: 6,
-          cubeResolution: 11456,
-        },
-      ] as PanoramaMultiRes[],
+const Main = (): React.JSX.Element => {
+  const { t } = useTranslation();
+  const places = usePlaces();
+  const [sceneId, setSceneId] = useState("1");
+  const [placesVisible, setPlacesVisible] = useState(true);
+  const [radarVisible, setRadarVisible] = useState(true);
+  const [placeId, setPlaceId] = useState<string | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
+
+  const scenes = useMemo(
+    () => [
+      toMultiRes("1", "scene_color", t("scene.color"), "color"),
+      toMultiRes("2", "scene_bn", t("scene.bn"), "bn"),
+      toMultiRes("3", "scene_original", t("scene.original"), "original"),
+    ],
     [t]
   );
-  interface CameraState { yaw?: number; pitch?: number; hfov?: number }
+  const scene = scenes.find(({ id }) => id === sceneId) ?? scenes[0];
 
-  const [sceneSelected, setSceneSelected] = useState(multiRes[0]);
-  // Ref a la API imperativa del Panorama (getCamera)
-  const panoramaRef = React.useRef<any | null>(null);
-  // Cámara global a restaurar en el próximo panorama
-  const [pendingCamera, setPendingCamera] = useState<CameraState | null>(null);
-  // Cámara inicial (capturada cuando el viewer está listo por primera vez)
-  const [initialCamera, setInitialCamera] = useState<CameraState | null>(null);
+  const placeIndex = places.findIndex(({ id }) => id === placeId);
+  const place = places[placeIndex];
 
-  const handleMultiRes = (
-    event: React.MouseEvent<HTMLAnchorElement, MouseEvent>
-  ) => {
-    const scene = multiRes.find((s) => s.id === event.currentTarget.id);
-    if (scene) {
-      // Antes de cambiar, pedimos al componente Panorama su cámara actual (getCamera)
-      try {
-        const api = panoramaRef.current;
-        if (api && typeof api.getCamera === 'function') {
-          const cam = api.getCamera();
-          if (cam) setPendingCamera(cam);
-        }
-      } catch {}
+  const selectPlace = useCallback(
+    (id: string) => {
+      const next = places.find((item) => item.id === id);
+      if (!next) return;
+      setPlaceId(id);
+      // Se deja en el centro de lo que la ficha no tapa: a la derecha en pantallas anchas, abajo en el móvil
+      const { hfov, width, height } = getView();
+      const field = Math.min(hfov, width < 760 ? 30 : 45);
+      const degrees = field / width;
+      goTo(
+        width < 760
+          ? { yaw: next.yaw, pitch: next.pitch - height * 0.22 * degrees, hfov: field }
+          : { yaw: next.yaw + 200 * degrees, pitch: next.pitch, hfov: field }
+      );
+    },
+    [places]
+  );
 
-      setSceneSelected(scene);
-    }
+  const closePlace = () => {
+    const opener = placeId && document.getElementById(`place-${placeId}`);
+    setPlaceId(null);
+    if (opener) opener.focus({ preventScroll: true });
   };
 
-  const handleResetView = () => {
-    try {
-      // Intentar usar método imperativo del panorama para resetear a la cámara inicial
-      const api = panoramaRef.current as any;
-      if (api && typeof api.resetToInitial === 'function') {
-        // pasar la cámara inicial capturada (si existe) para forzar usar siempre la misma
-        const ok = api.resetToInitial(initialCamera ?? null);
-        if (ok) return;
-      }
-      // Fallback: Preferir la cámara inicial capturada en App. Si no existe, intentar leer la cámara actual del viewer.
-      if (initialCamera) {
-        setPendingCamera(initialCamera);
-      } else {
-        if (api && typeof api.getCamera === 'function') {
-          const cam = api.getCamera();
-          if (cam) setPendingCamera(cam);
-        }
-      }
-    } catch {
-      // ignore
-    }
-  };
-
-  const handleViewerReady = (viewer: any | null) => {
-    try {
-      // Capturar la cámara inicial la primera vez que el viewer esté listo
-      if (!initialCamera) {
-        const api = panoramaRef.current;
-        if (api && typeof api.getCamera === 'function') {
-          const cam = api.getCamera();
-          if (cam) setInitialCamera(cam);
-        } else if (viewer) {
-          // intentar usar el viewer pasado como argumento
-          const yaw = typeof viewer.getYaw === 'function' ? viewer.getYaw() : undefined;
-          const pitch = typeof viewer.getPitch === 'function' ? viewer.getPitch() : undefined;
-          const hfov = (typeof viewer.getHfov === 'function' ? viewer.getHfov() :
-            (typeof viewer.getHFOV === 'function' ? viewer.getHFOV() : undefined));
-          setInitialCamera({ yaw, pitch, hfov });
-        }
-      }
-    } catch {
-      // ignore
-    }
-  };
+  useEffect(() => {
+    // Barra espaciadora sobre el panorama: de hacia 1866 a hoy y vuelta
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (event.code !== "Space" || !(target === document.body || target.classList.contains("panorama"))) return;
+      event.preventDefault();
+      setCompare({ today: getCompare().today > 0.5 ? 0 : 1 });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    <Container fluid className="p-0">
-      <MenuTop multiRes={multiRes} handleMultiRes={handleMultiRes} handleResetView={handleResetView} currentSceneId={sceneSelected.id} />
-      <Panorama
-        id={`panorama_id_${sceneSelected.id}`}
-        key={`panorama_key_${sceneSelected.id}`}
-        multiResScene={sceneSelected}
-        // Pasar la cámara global pendiente a aplicar
-        cameraState={pendingCamera}
-        // Obtener la API imperativa del Panorama
-        ref={panoramaRef}
-        // Capturar viewer cuando esté listo (para almacenar cámara inicial)
-        onViewerReady={handleViewerReady}
-        onCameraApplied={() => setPendingCamera(null)}
+    <main className={`app${placesVisible ? "" : " no-places"}${place ? " with-panel" : ""}`}>
+      <TopBar
+        placesVisible={placesVisible}
+        radarVisible={radarVisible}
+        onTogglePlaces={() => setPlacesVisible((visible) => !visible)}
+        onToggleRadar={() => setRadarVisible((visible) => !visible)}
+        onInfo={() => setShowInfo(true)}
       />
-    </Container>
+      <Panorama
+        id={`panorama_id_${scene.id}`}
+        key={`panorama_key_${scene.id}`}
+        multiResScene={scene}
+        todayMultiRes={todayMultiRes}
+        places={places}
+        selectedPlace={placeId}
+        onSelectPlace={selectPlace}
+      />
+      <CompareLine />
+      {radarVisible && <Radar places={placesVisible ? places : []} selected={placeId} onSelect={selectPlace} />}
+      {place && (
+        <PlacePanel
+          place={place}
+          previous={places[placeIndex - 1]}
+          next={places[placeIndex + 1]}
+          onSelect={selectPlace}
+          onClose={closePlace}
+        />
+      )}
+      <Dock scenes={scenes} currentScene={scene.id} onSelectScene={setSceneId} places={placesVisible ? places : []} />
+      <Info show={showInfo} InfoClose={() => setShowInfo(false)} />
+    </main>
   );
 };
 

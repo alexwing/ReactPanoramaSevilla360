@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sevilla: hacia 1866 y hoy</title>
+<style>
+  :root { --tinta:#f4f1ea; --suave:#b9b6ae; --fondo:rgba(20,22,24,.86); --raya:rgba(255,255,255,.16); --acento:#ffc94d; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#15171a; color:var(--tinta); font:14px/1.4 "Segoe UI",system-ui,sans-serif; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; cursor:grab; touch-action:none; }
+  canvas.mueve { cursor:grabbing; } canvas.marca { cursor:crosshair; }
+  button { font:inherit; color:inherit; background:transparent; border:1px solid var(--raya); border-radius:6px; padding:6px 10px; cursor:pointer; }
+  button:hover { background:rgba(255,255,255,.1); } button[aria-pressed=true] { background:var(--acento); border-color:var(--acento); color:#1b1b1b; }
+  :focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
+  #corte { position:fixed; top:0; bottom:0; width:44px; margin-left:-22px; cursor:ew-resize; touch-action:none; }
+  #corte::before { content:""; position:absolute; left:21px; top:0; bottom:0; width:2px; background:#fff; box-shadow:0 0 4px rgba(0,0,0,.6); }
+  #corte i { position:absolute; left:2px; top:50%; width:40px; height:40px; margin-top:-20px; border-radius:50%; background:#fff; color:#222; display:grid; place-items:center; font-style:normal; box-shadow:0 1px 6px rgba(0,0,0,.5); }
+  .epoca { position:fixed; top:14px; padding:4px 10px; background:var(--fondo); border-radius:6px; font-weight:600; pointer-events:none; }
+  #pie { position:fixed; left:0; right:0; bottom:0; background:var(--fondo); padding:10px 14px; display:grid; gap:8px; }
+  .fila { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  #zonas { flex-wrap:nowrap; overflow-x:auto; padding:2px; scrollbar-width:thin; } #zonas button { white-space:nowrap; }
+  #mezcla { flex:1; min-width:160px; accent-color:var(--acento); height:28px; }
+  #dato { color:var(--suave); font-variant-numeric:tabular-nums; min-width:210px; text-align:right; }
+  #notas { position:fixed; top:14px; right:14px; width:290px; max-height:calc(100% - 180px); overflow:auto; background:var(--fondo); border-radius:8px; padding:12px; }
+  #notas h2 { font-size:14px; margin:0 0 8px; } #notas p { margin:0 0 8px; color:var(--suave); }
+  #lista { list-style:none; margin:0 0 8px; padding:0; display:grid; gap:6px; } #lista li { display:flex; gap:6px; }
+  #lista input { flex:1; min-width:0; font:inherit; color:inherit; background:rgba(255,255,255,.08); border:1px solid var(--raya); border-radius:6px; padding:5px 8px; }
+  #lista button { padding:4px 9px; }
+  .chincheta { position:fixed; width:24px; height:24px; margin:-12px; border-radius:50%; background:var(--acento); color:#1b1b1b; font-weight:700; font-size:12px; display:grid; place-items:center; pointer-events:none; box-shadow:0 0 0 2px #fff,0 1px 5px rgba(0,0,0,.6); }
+  #aviso { position:fixed; inset:0; display:grid; place-items:center; background:#15171a; font-size:16px; text-align:center; padding:20px; } [hidden] { display:none !important; }
+  @media (max-width:760px) { #notas { width:auto; left:14px; top:54px; max-height:32%; } #dato { text-align:left; } }
+</style>
+</head>
+<body>
+<canvas id="vista" tabindex="0" aria-label="Panorámica. Arrastra para mirar, rueda para acercar"></canvas>
+<div id="chinchetas"></div>
+<div id="corte" role="separator" aria-label="Línea entre 1866 y hoy"><i>◂▸</i></div>
+<div class="epoca" id="e0" style="left:14px">Hacia 1866</div><div class="epoca" id="e1">Hoy</div>
+<aside id="notas" hidden>
+  <h2>Partes a revisar</h2>
+  <p id="vacio">Pulsa «Marcar» y luego el punto que quieras revisar.</p>
+  <ol id="lista"></ol>
+  <button id="copiar">Copiar la lista</button>
+</aside>
+<div id="pie">
+  <div class="fila" id="zonas"></div>
+  <div class="fila">
+    <button data-modo="0" aria-pressed="true">Cortina</button><button data-modo="1" aria-pressed="false">Fundido</button>
+    <span>Hacia 1866</span><input id="mezcla" type="range" min="0" max="1" step="0.001" value="0.5" aria-label="De hacia 1866 a hoy"><span>Hoy</span>
+    <button id="alterna" title="Barra espaciadora">Alternar</button><button id="menos" aria-label="Alejar">−</button><button id="mas" aria-label="Acercar">+</button>
+    <button id="marcar" aria-pressed="false">Marcar</button><button id="ver" aria-pressed="false">Notas</button>
+    <span id="dato"></span>
+  </div>
+</div>
+<div id="aviso">Cargando las dos panorámicas…</div>
+<script src="datos/antes.js"></script><script src="datos/hoy.js"></script>
+<script>
+const $ = (s) => document.querySelector(s), RAD = Math.PI / 180, HF = 191, VF = 95.5, EC = 7.69;   // encuadre calibrado, común a las dos
+const ZONAS = [['Todo',0,-6,95],['Puente de Triana',-84,0,24],['Magdalena y Don Fadrique',-43.6,1.2,7],['Maestranza',-31,0,22],['El Salvador',-13.2,1.6,12],['Glorieta y Nao',-17,-2.6,22],
+  ['Paseo bajo',4,-3.4,24],['San Alberto',-3.8,1.4,10],['Catedral',7,4.4,18],['Teatro',19,0.5,20],['Segunda glorieta',28.5,-3,16],['Torre del Oro',53.6,1,18],['Río abajo',78,-1,26],['Nuestra orilla',0,-26,70]];
+const cam = { az:0, el:-6, f:95 }; let modo = 0, t = 0.5, marcando = false, notas = [];
+try { notas = JSON.parse(localStorage.getItem('comparar-notas')) || []; } catch { /* sin almacenamiento */ }
+const cv = $('#vista'), gl = cv.getContext('webgl2', { antialias:false, preserveDrawingBuffer:false });
+const aviso = (m) => { $('#aviso').textContent = m; $('#aviso').hidden = false; };
+
+const VS = `#version 300 es
+in vec2 p; out vec2 q; void main(){ q=p; gl_Position=vec4(p,0.,1.); }`;
+const FS = `#version 300 es
+precision highp float; in vec2 q; out vec4 o;
+uniform sampler2D a0,a1,h; uniform vec2 k; uniform vec4 giro; uniform float t; uniform int modo;
+vec3 hoy(vec2 u,float el){ vec4 c=texture(h,u); vec3 cielo=mix(vec3(.74,.80,.91),vec3(.45,.61,.85),clamp(el/45.,0.,1.)); return mix(cielo,c.rgb,c.a); }
+void main(){
+  vec3 d=vec3(q*k,1.);
+  d=vec3(d.x, d.y*giro.x+d.z*giro.y, d.z*giro.x-d.y*giro.y);
+  d=vec3(d.x*giro.z+d.z*giro.w, d.y, d.z*giro.z-d.x*giro.w);
+  float az=degrees(atan(d.x,d.z)), el=degrees(atan(d.y,length(d.xz)));
+  vec2 u=vec2(az/${HF.toFixed(1)}+.5, .5-(el-${EC})/${VF.toFixed(1)});
+  vec3 i=texture(a0,vec2(u.x*2.,u.y)).rgb, j=texture(a1,vec2(u.x*2.-1.,u.y)).rgb, v=u.x<.5?i:j, n=hoy(u,el);
+  float w=modo==1?t:step(t,q.x*.5+.5);
+  vec3 c=mix(v,n,w);
+  if(u.x<0.||u.x>1.||u.y<0.||u.y>1.) c=vec3(.082,.09,.102);
+  o=vec4(c,1.);
+}`;
+
+let U, pide = false;
+function pinta() { if (!pide) { pide = true; requestAnimationFrame(dibuja); } }
+const medida = () => { const w = innerWidth, h = innerHeight, kx = Math.tan(cam.f * RAD / 2); return { w, h, kx, ky: kx * h / w }; };
+function dibuja() {
+  pide = false; const m = medida(), r = Math.min(devicePixelRatio || 1, 2), W = Math.round(m.w * r), H = Math.round(m.h * r);
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  gl.viewport(0, 0, W, H); gl.uniform2f(U.k, m.kx, m.ky);
+  gl.uniform4f(U.giro, Math.cos(cam.el * RAD), Math.sin(cam.el * RAD), Math.cos(cam.az * RAD), Math.sin(cam.az * RAD));
+  gl.uniform1f(U.t, t); gl.uniform1i(U.modo, modo); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  $('#corte').hidden = modo === 1; $('#corte').style.left = t * 100 + '%'; $('#mezcla').value = modo === 1 ? t : 1 - t;
+  const e1 = $('#e1'); e1.style.left = modo === 1 ? '122px' : `min(calc(${t * 100}% + 26px), calc(100% - 60px))`;
+  $('#e0').style.opacity = modo === 1 ? 1.15 - t : (t > 0.06 ? 1 : 0); e1.style.opacity = modo === 1 ? 0.15 + t : (t < 0.97 ? 1 : 0);
+  $('#dato').textContent = `acimut ${cam.az.toFixed(1)}°  elevación ${cam.el.toFixed(1)}°  campo ${cam.f.toFixed(0)}°`;
+  chinchetas(m);
+}
+function aAngulo(x, y) {                                        // píxel de pantalla -> acimut y elevación
+  const m = medida(), X = (x / m.w * 2 - 1) * m.kx, Y = (1 - y / m.h * 2) * m.ky, ce = Math.cos(cam.el * RAD), se = Math.sin(cam.el * RAD);
+  const y1 = Y * ce + se, z1 = ce - Y * se; return { az: cam.az + Math.atan2(X, z1) / RAD, el: Math.atan2(y1, Math.hypot(X, z1)) / RAD };
+}
+function aPantalla(az, el) {
+  const m = medida(), a = (az - cam.az) * RAD, e = el * RAD, x = Math.cos(e) * Math.sin(a), y = Math.sin(e), z = Math.cos(e) * Math.cos(a), ce = Math.cos(cam.el * RAD), se = Math.sin(cam.el * RAD);
+  const z1 = z * ce + y * se, y1 = y * ce - z * se; return z1 < 0.05 ? null : [(x / z1 / m.kx + 1) / 2 * m.w, (1 - y1 / z1 / m.ky) / 2 * m.h];
+}
+function limita() { cam.f = Math.min(110, Math.max(2.5, cam.f)); cam.az = Math.min(95, Math.max(-95, cam.az)); cam.el = Math.min(50, Math.max(-39, cam.el)); }
+function mueve(az, el, f) { Object.assign(cam, { az, el, f }); limita(); pinta(); }
+function acerca(k, x = innerWidth / 2, y = innerHeight / 2) {   // deja quieto el punto bajo el cursor
+  const a = aAngulo(x, y); cam.f *= k; limita(); const b = aAngulo(x, y); cam.az += a.az - b.az; cam.el += a.el - b.el; limita(); pinta();
+}
+
+function chinchetas(m) {
+  const c = $('#chinchetas'); while (c.children.length > notas.length) c.lastChild.remove();
+  while (c.children.length < notas.length) { const d = document.createElement('div'); d.className = 'chincheta'; d.textContent = c.children.length + 1; c.append(d); }
+  notas.forEach((n, i) => { const p = aPantalla(n.az, n.el), d = c.children[i]; d.hidden = !p || p[0] < 0 || p[0] > m.w || p[1] < 0 || p[1] > m.h; if (p) { d.style.left = p[0] + 'px'; d.style.top = p[1] + 'px'; } });
+}
+function guarda() { try { localStorage.setItem('comparar-notas', JSON.stringify(notas)); } catch { /* sin almacenamiento */ } }
+function lista() {
+  const l = $('#lista'); l.textContent = ''; $('#vacio').hidden = notas.length > 0; $('#copiar').hidden = !notas.length;
+  notas.forEach((n, i) => {
+    const li = document.createElement('li'), ir = document.createElement('button'), tx = document.createElement('input'), x = document.createElement('button');
+    ir.textContent = i + 1; ir.title = 'Ir a este punto'; ir.onclick = () => mueve(n.az, n.el, n.f);
+    tx.value = n.texto; tx.placeholder = 'Qué hay que revisar'; tx.setAttribute('aria-label', `Nota ${i + 1}`); tx.oninput = () => { n.texto = tx.value; guarda(); };
+    x.textContent = '×'; x.setAttribute('aria-label', `Quitar la nota ${i + 1}`); x.onclick = () => { notas.splice(i, 1); guarda(); lista(); pinta(); };
+    li.append(ir, tx, x); l.append(li);
+  });
+}
+const panel = (v) => { $('#notas').hidden = !v; $('#ver').setAttribute('aria-pressed', v); };
+const modoMarca = (v) => { marcando = v; $('#marcar').setAttribute('aria-pressed', v); cv.classList.toggle('marca', v); if (v) panel(true); };
+
+const dedos = new Map(); let ini = null;
+cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); dedos.set(e.pointerId, [e.clientX, e.clientY]); ini = [e.clientX, e.clientY]; if (!marcando) cv.classList.add('mueve'); });
+cv.addEventListener('pointermove', (e) => {
+  const p = dedos.get(e.pointerId); if (!p) return;
+  if (dedos.size === 2) { const o = [...dedos].find(([i]) => i !== e.pointerId)[1], d0 = Math.hypot(p[0] - o[0], p[1] - o[1]), d1 = Math.hypot(e.clientX - o[0], e.clientY - o[1]); dedos.set(e.pointerId, [e.clientX, e.clientY]); if (d1 > 5) acerca(d0 / d1, (e.clientX + o[0]) / 2, (e.clientY + o[1]) / 2); return; }
+  const g = cam.f / innerWidth; cam.az -= (e.clientX - p[0]) * g; cam.el += (e.clientY - p[1]) * g; limita(); dedos.set(e.pointerId, [e.clientX, e.clientY]); pinta();
+});
+const suelta = (e) => {
+  if (!dedos.delete(e.pointerId)) return; cv.classList.remove('mueve');
+  if (e.type === 'pointerup' && marcando && ini && Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) < 5) {
+    const a = aAngulo(e.clientX, e.clientY); notas.push({ az: +a.az.toFixed(2), el: +a.el.toFixed(2), f: +cam.f.toFixed(1), texto: '' }); guarda(); lista(); modoMarca(false); pinta(); $('#lista li:last-child input').focus();
+  }
+};
+cv.addEventListener('pointerup', suelta); cv.addEventListener('pointercancel', suelta);
+cv.addEventListener('wheel', (e) => { e.preventDefault(); acerca(Math.exp(Math.max(-120, Math.min(120, e.deltaY)) * 0.0015), e.clientX, e.clientY); }, { passive:false });
+const corte = $('#corte');
+corte.addEventListener('pointerdown', (e) => corte.setPointerCapture(e.pointerId));
+corte.addEventListener('pointermove', (e) => { if (corte.hasPointerCapture(e.pointerId)) { t = Math.min(1, Math.max(0, e.clientX / innerWidth)); pinta(); } });
+$('#mezcla').oninput = (e) => { t = modo === 1 ? +e.target.value : 1 - e.target.value; pinta(); };
+// en cortina, t = posición de la línea (0 = todo hoy); en fundido, t = parte de hoy
+const ponHoy = (h) => { t = modo === 1 ? h : 1 - h; pinta(); }, cuantoHoy = () => (modo === 1 ? t : 1 - t);
+const alterna = () => ponHoy(cuantoHoy() > 0.5 ? 0 : 1);
+$('#alterna').onclick = alterna; $('#mas').onclick = () => acerca(0.75); $('#menos').onclick = () => acerca(1 / 0.75);
+document.querySelectorAll('[data-modo]').forEach((b) => { b.onclick = () => { const h = cuantoHoy(); modo = +b.dataset.modo; document.querySelectorAll('[data-modo]').forEach((o) => o.setAttribute('aria-pressed', o === b)); ponHoy(h); }; });
+$('#marcar').onclick = () => modoMarca(!marcando); $('#ver').onclick = () => panel($('#notas').hidden);
+$('#copiar').onclick = async () => {
+  const s = notas.map((n, i) => `${i + 1}. acimut ${n.az}°, elevación ${n.el}°, campo ${n.f}°: ${n.texto || '(sin nota)'}`).join('\n'), b = $('#copiar');
+  try { await navigator.clipboard.writeText(s); } catch { const a = document.createElement('textarea'); a.value = s; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  b.textContent = 'Lista copiada'; setTimeout(() => { b.textContent = 'Copiar la lista'; }, 1500);
+};
+for (const [n, az, el, f] of ZONAS) { const b = document.createElement('button'); b.textContent = n; b.onclick = () => mueve(az, el, f); $('#zonas').append(b); }
+addEventListener('resize', pinta);
+addEventListener('keydown', (e) => {
+  if (e.target.matches('#lista input') || (e.target.matches('button') && (e.key === ' ' || e.key === 'Enter')) || (e.target.id === 'mezcla' && e.key.startsWith('Arrow'))) return;
+  const p = cam.f * 0.06, k = { ArrowLeft:() => mueve(cam.az - p, cam.el, cam.f), ArrowRight:() => mueve(cam.az + p, cam.el, cam.f), ArrowUp:() => mueve(cam.az, cam.el + p, cam.f), ArrowDown:() => mueve(cam.az, cam.el - p, cam.f), '+':() => acerca(0.8), '-':() => acerca(1.25), ' ':alterna, Escape:() => modoMarca(false) }[e.key];
+  if (k) { e.preventDefault(); k(); }
+});
+
+(async () => {
+  if (!gl) return aviso('Este navegador no tiene WebGL 2, necesario para ver las panorámicas.');
+  if (!window.PANO?.antes || !window.PANO?.hoy) return aviso('Faltan las imágenes. Ejecuta preparar.py en esta carpeta.');
+  const pr = gl.createProgram();
+  for (const [tipo, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return aviso(gl.getShaderInfoLog(s)); gl.attachShader(pr, s); }
+  gl.linkProgram(pr); gl.useProgram(pr); U = Object.fromEntries(['k','giro','t','modo','a0','a1','h'].map((n) => [n, gl.getUniformLocation(pr, n)]));
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+  const an = gl.getExtension('EXT_texture_filter_anisotropic');
+  try {
+    await Promise.all([[PANO.antes.img[0],'a0'],[PANO.antes.img[1],'a1'],[PANO.hoy.img[0],'h']].map(async ([src, n], i) => {
+      const im = new Image(); im.src = src; await im.decode(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, n === 'h' ? gl.RGBA8 : gl.RGB8, n === 'h' ? gl.RGBA : gl.RGB, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); gl.uniform1i(U[n], i);
+    }));
+  } catch { return aviso('No se ha podido cargar alguna de las imágenes. Ejecuta de nuevo preparar.py.'); }
+  $('#e1').title = 'Imagen del ' + PANO.hoy.fecha; $('#aviso').hidden = true; lista(); if (notas.length) panel(true); pinta();
+})();
+</script>
+</body>
+</html>

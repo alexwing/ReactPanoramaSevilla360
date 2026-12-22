@@ -1,0 +1,33 @@
+/* La capa de «hoy» va dentro del visor, entre su lienzo y el margen, y no recibe el ratón */
+.compare-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.compare-layer canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Funde los bordes de las fotos con el fondo (viewer/photoMargin.ts) */
+.photo-margin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Contenedor del segundo Pannellum: solo presta su lienzo a .compare-layer */
+.compare-source.compare-source {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}

@@ -1,44 +1,77 @@
 {
   "topMenu": {
-    "title": "Sevilla, cerca de 1870 (J. Laurent)",
-    "wikiInfo": "Información de Wiki",
-    "dark": "Tema Oscuro",
-    "light": "Tema Claro",
+    "title": "Sevilla, hacia 1866",
+    "author": "Panorama de Jean Laurent desde Triana",
+    "dark": "Tema oscuro",
+    "light": "Tema claro",
     "about": "Acerca de",
-    "refocus": "Refocalizar",
-    "fullscreen": "Pantalla Completa",
-    "pois": "Puntos de interés",
-    "resetView": "Restablecer Vista"
-  },
-  "ConfirmDialog": {
-    "yes": "Sí",
-    "no": "No"
+    "fullscreen": "Pantalla completa",
+    "exitFullscreen": "Salir de pantalla completa",
+    "pois": "Lugares",
+    "resetView": "Volver a la vista inicial",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar"
   },
   "info": {
-    "share": "Comparte Sevilla, cerca de 1870 (Jean Laurent)",
-    "quote": "Sevilla, cerca de 1870 (Jean Laurent) es un sitio web experimental, es un visor de panoramas de 360 grados de la ciudad de Sevilla en el siglo XIX.",
+    "share": "Comparte Sevilla, hacia 1866 (Jean Laurent)",
+    "quote": "Sevilla, hacia 1866 (Jean Laurent) es un sitio web experimental, es un visor de panoramas de 360 grados de la ciudad de Sevilla en el siglo XIX.",
     "caption2": "Vista desde la torre del Oro, J.Laurent",
     "caption1": "Vista general desde Triana, J.Laurent",
     "moreInfo": "Más información en:",
     "github": "Puede encontrar el repositorio del proyecto en"
   },
   "wikiInfo": {
-    "title": "Artículo de la Wikipedia para",
     "notFound": "No se encontraron datos en la Wikipedia"
   },
   "common": {
     "loading": "Cargando...",
     "share": {
-      "title": "Sevilla, cerca de 1870 (Jean Laurent)",
+      "title": "Sevilla, hacia 1866 (Jean Laurent)",
       "subtitle": "Visor de panoramas",
-      "hashtag": "panorama, Sevilla, 1870, Jean Laurent, 360, historia, educación, cultura, patrimonio, turismo"
+      "hashtag": "panorama, Sevilla, 1866, Jean Laurent, 360, historia, educación, cultura, patrimonio, turismo"
     },
     "donate": "Donar",
-    "privacy": "política de privacidad"
+    "privacy": "Política de privacidad",
+    "close": "Cerrar"
   },
   "scene": {
     "original": "Original",
-    "bn": "Blanco y Negro",
+    "bn": "Blanco y negro",
     "color": "Color"
+  },
+  "compare": {
+    "past": "Hacia 1866",
+    "today": "Hoy",
+    "slider": "De hacia 1866 a hoy",
+    "mode": "Modo de comparación",
+    "curtain": "Cortina",
+    "fade": "Fundido"
+  },
+  "strip": {
+    "label": "Orientación, en grados desde el norte",
+    "n": "N",
+    "ne": "NE",
+    "e": "E",
+    "se": "SE"
+  },
+  "radar": {
+    "toggle": "Mapa",
+    "label": "Mapa visto desde arriba, con la posición del fotógrafo y hacia dónde se mira",
+    "north": "N",
+    "expand": "Ampliar el mapa",
+    "shrink": "Reducir el mapa",
+    "river": "Guadalquivir"
+  },
+  "dock": {
+    "label": "Mandos del panorama",
+    "scenes": "Versión de la foto antigua"
+  },
+  "place": {
+    "past": "Ya no existe",
+    "close": "Cerrar la ficha",
+    "nav": "Otros lugares",
+    "external": "Este lugar se explica en una página externa.",
+    "readAt": "Leer en {{site}}",
+    "readWikipedia": "Leer el artículo en Wikipedia (CC BY-SA)"
   }
 }

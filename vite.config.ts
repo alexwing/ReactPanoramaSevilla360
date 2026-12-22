@@ -23,6 +23,7 @@ export default defineConfig({
       workbox: {
         globIgnores: [
           "**/360photo/**",
+          "**/360photo-v2/**",
           "**/360photo-new/**",
           "**/360photoBN/**",
           "**/360photoOriginal/**",

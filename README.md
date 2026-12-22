@@ -1,8 +1,8 @@
 # Sevilla 360
 
-Experiencia panorámica 360 del Guadalquivir a su paso por Sevilla, reconstruida a partir de las fotografías históricas tomadas por Jean Laurent alrededor de 1870.
+Experiencia panorámica 360 del Guadalquivir a su paso por Sevilla, reconstruida a partir de las fotografías históricas tomadas por Jean Laurent hacia 1866.
 
-El proyecto muestra varias versiones del panorama, permite cambiar de idioma, activar u ocultar puntos de interés y abrir información contextual de Wikipedia desde los hotspots.
+El proyecto muestra varias versiones del panorama, permite cambiar de idioma, compararlo con la vista de hoy, activar u ocultar los lugares y abrir la ficha de cada uno con la entradilla de Wikipedia.
 
 ![Sevilla 360](./public/ogimage.jpg)
 
@@ -26,9 +26,7 @@ Demo pública: pendiente de configurar en el subdominio dedicado.
 
 Los panoramas completos y tiles multiresolución son archivos grandes. En este repositorio se esperan bajo:
 
-- `public/360photo`
-- `public/360photoBN`
-- `public/360photoOriginal`
+- `public/360photo-v2/{color,bn,original,hoy}`
 - `public/hotspots.json`
 
 ## Desarrollo
@@ -69,12 +67,14 @@ npm run typecheck  # validación TypeScript sin emitir archivos
 |-- public/                 # assets estáticos y tiles panorámicos
 |-- python/                 # scripts para generar tiles de Pannellum
 `-- src/
-    |-- App.tsx             # selección de panoramas y cámara global
-    |-- components/         # UI, menú, visor y modales
+    |-- App.tsx             # escenas y composición de la interfaz
+    |-- ui/                 # cabecera, mandos, tira de orientación, rótulos y ficha de lugar
+    |-- compare/            # estado y línea de la comparación con hoy
+    |-- components/         # panorama, diálogos y tema
     |-- i18n/               # traducciones
     |-- services/           # configuración y APIs
-    |-- viewer/             # fachada propia sobre Pannellum
-    `-- styles/             # estilos globales
+    |-- viewer/             # fachada propia sobre Pannellum: cámara, bordes y capa de hoy
+    `-- styles/app.css      # estilos y colores de los dos temas
 ```
 
 ## Panoramas
@@ -83,9 +83,12 @@ Las escenas se definen en `src/App.tsx` como objetos `PanoramaMultiRes`.
 
 Cada escena apunta a un directorio multiresolución en `public/`:
 
-- `./360photo`
-- `./360photoBN`
-- `./360photoOriginal`
+- `./360photo-v2/color`
+- `./360photo-v2/bn`
+- `./360photo-v2/original`
+- `./360photo-v2/hoy` (la vista actual, para el comparador)
+
+Todas comparten el encuadre calibrado con la posición real de la cámara: 191° × 95,5°, con `vOffset` 7,69. Los tamaños y la versión de cada una están en `src/panoramas.json`, que escribe el generador.
 
 El formato de tiles actual es:
 
@@ -103,7 +106,7 @@ Los puntos de interés se cargan desde:
 public/hotspots.json
 ```
 
-Para que un hotspot abra el modal de información, debe incluir la clase `wiki-info` en `cssClass` y una `URL`.
+Cada uno se dibuja como un rótulo con su nombre y abre una ficha. Si la `URL` es de Wikipedia, la ficha trae la entradilla del artículo (en inglés cuando existe); si no, solo el enlace. `main: true` da prioridad al rótulo cuando no caben todos, y la clase `past-only` marca lo que ya no existe.
 
 Ejemplo:
 
@@ -111,8 +114,8 @@ Ejemplo:
 {
   "id": "hotspot_3",
   "type": "info",
-  "pitch": -7.3,
-  "yaw": -56.3,
+  "pitch": 0.7,
+  "yaw": -53.8,
   "text": "Iglesia de Omnium Sanctorum",
   "URL": "https://es.wikipedia.org/wiki/Iglesia_de_Omnium_Sanctorum_(Sevilla)",
   "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
@@ -147,6 +150,7 @@ La PWA se configura en `vite.config.ts`.
 Los assets panorámicos grandes se excluyen del precache para evitar builds pesados y service workers excesivos:
 
 - `360photo/**`
+- `360photo-v2/**`
 - `360photo-new/**`
 - `360photoBN/**`
 - `360photoOriginal/**`
@@ -157,7 +161,39 @@ El build no vacía `build/` automáticamente (`emptyOutDir: false`) porque los t
 
 ## Generación de tiles
 
-El mosaico principal se regenera desde la imagen `public/360photo.jpg` con:
+Las cuatro vistas se generan con (sin nombres, todas; necesita numpy y OpenCV):
+
+```bash
+python python/teselas.py color bn original hoy
+```
+
+Salen de `public/360photo.jpg`, `360photoBN.jpg`, `360photoOriginal.jpg` y del panorama actual del proyecto del museo (`pano_actual.webp`). Tras cambiar este último basta con `python python/teselas.py hoy`.
+
+El generador escribe también `src/images/tira-color.webp` y `tira-hoy.webp`, las franjas de horizonte de la tira de orientación. Sus puntos cardinales salen del acimut real del centro de la foto (54,43°).
+
+## Movimiento
+
+`src/viewer/freeCamera.ts` sustituye los topes, la rueda y los gestos táctiles de Pannellum. El límite es para el centro de la vista, no para sus bordes, así que se puede centrar cualquier punto de la foto; el campo va de 2,5° a 120° (menos en pantallas verticales). Lo que queda fuera de la foto lo tapa `photoMargin.ts` con un fundido hacia el color `--photo-margin` del tema.
+
+Teclado: flechas o WASD para moverse, `+` y `-` para el zoom, tabulador para recorrer los lugares, Intro para abrir la ficha y Escape para cerrarla.
+
+## Comparador con la vista actual
+
+El deslizador inferior pasa de la foto de hacia 1866 a la vista de hoy, en modo cortina o fundido, con cualquiera de las tres versiones. `src/viewer/TodayLayer.tsx` monta un segundo Pannellum cuyo lienzo se dibuja con la misma cámara que el principal; no descarga nada hasta que se mueve el deslizador. Los lugares que ya no existen se ocultan donde se ve la foto actual. La barra espaciadora pasa de una a otra.
+
+## Radar
+
+`src/ui/Radar.tsx` enseña un mapa con el norte arriba, el punto desde el que se hizo la foto y un cono con lo que se está viendo. Al pulsar o arrastrar sobre él gira la vista; ampliado, sus puntos abren la ficha del lugar. Los trazados (`src/ui/radarMap.json`, en metros desde la cámara) salen del OpenStreetMap que guarda el proyecto del museo:
+
+```bash
+python python/radar.py
+```
+
+El callejero es el actual. No aparecen el monumento a la Santísima Trinidad, sin posición fiable, ni los lugares que quedan fuera del recuadro (San Vicente, la Anunciación, Don Fadrique).
+
+## Mosaicos del encuadre antiguo
+
+Las carpetas `360photo`, `360photoBN` y `360photoOriginal` (200° × 110°) ya no las usa la app. El mosaico de color antiguo se regenera con:
 
 ```bash
 npm run tiles:360photo
@@ -192,7 +228,7 @@ pip install numpy
 
 El proyecto usa React 19 y la rama moderna de `react-pannellum`.
 
-`src/viewer/PanoramaViewer.tsx` actúa como fachada propia del visor. Dentro usa `usePannellum` para exponer una API imperativa estable al resto de la aplicación (`getCamera`, `resetToInitial`) y conservar el comportamiento de cambio de panorama, restauración de cámara y hotspots.
+`src/viewer/PanoramaViewer.tsx` actúa como fachada propia del visor. La cámara de cada fotograma se publica en `src/viewer/viewStore.ts` (`getView`, `subscribeView`, `goTo`, `zoomBy`): de ahí la leen los rótulos y la tira de orientación, y por eso se conserva al cambiar de versión. `freeCamera.ts` y `photoMargin.ts` usan el objeto de configuración vivo y el `render` interno de Pannellum; conviene revisarlos si se actualiza la dependencia.
 
 La dependencia instalada es `react-pannellum@1.1.2-alpha.1`. Al ser una versión alpha, conviene mantener `src/viewer/` como frontera de integración: si en el futuro queremos añadir más controles o si la alpha da problemas, esa capa se puede evolucionar hacia una integración directa con `pannellum` sin reescribir la app completa.
 

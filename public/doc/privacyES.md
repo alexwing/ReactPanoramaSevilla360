@@ -1,6 +1,6 @@
 **Descripción General:**
 
-Esta web (`sevilla360.mappuzzle.xyz`) es un proyecto educativo y cultural de Alejandro Aranda que forma parte del ecosistema MapPuzzle. Muestra en formato panorámico 360° la serie histórica tomada por Jean Laurent hacia 1870 sobre el río Guadalquivir y Sevilla. Todas las imágenes y textos utilizados son de dominio público o propiedad del autor, y la web no contiene publicidad ni requiere registro.
+Esta web (`sevilla360.mappuzzle.xyz`) es un proyecto educativo y cultural de Alejandro Aranda que forma parte del ecosistema MapPuzzle. Muestra en formato panorámico 360° la serie histórica tomada por Jean Laurent hacia 1866 sobre el río Guadalquivir y Sevilla. Todas las imágenes y textos utilizados son de dominio público o propiedad del autor, y la web no contiene publicidad ni requiere registro.
 
 **1. Política de Privacidad y Medición:**
 

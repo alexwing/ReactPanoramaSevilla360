@@ -1,14 +1,10 @@
 import React, { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
-import Button from "react-bootstrap/Button";
-import Col from "react-bootstrap/Col";
-import Row from "react-bootstrap/Row";
 import "../i18n/config";
 import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 
 import { getLang } from "../lib/Utils";
-import { Check } from "react-bootstrap-icons";
 import { PuzzleService } from "../services/puzzleService";
 
 interface PrivacyProps {
@@ -29,8 +25,6 @@ function Privacy({ showIn, setShowIn }: PrivacyProps): React.JSX.Element | null 
       return;
     }
     const lang = getLang() === "es" ? "ES" : "EN";
-    console.log("lang service", getLang());
-    console.log("lang", lang);
     PuzzleService.getResource(`./doc/privacy${lang}.md`).then((response) => {
       setMarkdown(response);
     });
@@ -40,15 +34,17 @@ function Privacy({ showIn, setShowIn }: PrivacyProps): React.JSX.Element | null 
     <React.Fragment>
       <Modal
         show={showIn}
-        size="xl"
-        aria-labelledby="contained-modal-title-vcenter"
+        size="lg"
+        aria-labelledby="privacy-title"
+        scrollable
         centered
         onHide={handleClose}
         className="infoModal"
       >
-        <Modal.Body className="info">
-          <Row>
-            <Col lg={12}>
+        <Modal.Header closeButton closeLabel={t("common.close")}>
+          <Modal.Title id="privacy-title">{t("common.privacy")}</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
               <ReactMarkdown
                 components={{
                   a: ({ node, ...props }) => (
@@ -58,15 +54,7 @@ function Privacy({ showIn, setShowIn }: PrivacyProps): React.JSX.Element | null 
               >
                 {markdown}
               </ReactMarkdown>
-            </Col>
-          </Row>
         </Modal.Body>
-        <Modal.Footer>
-          <Button onClick={handleClose}>
-            <Check size={22} className="me-2" />
-            Ok
-          </Button>
-        </Modal.Footer>
       </Modal>
     </React.Fragment>
   );

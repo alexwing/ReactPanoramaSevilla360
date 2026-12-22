@@ -1,0 +1,26 @@
+{
+  "color": {
+    "basePath": "./360photo-v2/color",
+    "maxLevel": 6,
+    "cubeResolution": 11456,
+    "version": "8360710a"
+  },
+  "bn": {
+    "basePath": "./360photo-v2/bn",
+    "maxLevel": 6,
+    "cubeResolution": 11456,
+    "version": "14ab99e2"
+  },
+  "original": {
+    "basePath": "./360photo-v2/original",
+    "maxLevel": 6,
+    "cubeResolution": 11456,
+    "version": "d43639bd"
+  },
+  "hoy": {
+    "basePath": "./360photo-v2/hoy",
+    "maxLevel": 4,
+    "cubeResolution": 3712,
+    "version": "e9a9431c"
+  }
+}
