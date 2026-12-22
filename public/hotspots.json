@@ -237,10 +237,20 @@
   {
     "id": "hotspot_24",
     "type": "info",
-    "pitch": 2.6,
-    "yaw": 65.4,
+    "pitch": 2.9,
+    "yaw": 65.9,
     "text": "Plaza de España",
     "URL": "https://es.wikipedia.org/wiki/Plaza_de_Espa%C3%B1a_(Sevilla)",
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "today"
+  },
+  {
+    "id": "hotspot_25",
+    "type": "info",
+    "pitch": 1.9,
+    "yaw": 75.7,
+    "text": "Escuela de Arte (Pabellón de Chile)",
+    "URL": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_Chile_en_la_Exposici%C3%B3n_de_1929",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "today"
   }

@@ -5,7 +5,7 @@ Teselas de Pannellum de las cuatro vistas con el encuadre calibrado y común a t
   python python/teselas.py [color] [bn] [original] [hoy]      (sin nombres, las cuatro)
 
 Salida: public/360photo-v2/<vista>/, src/panoramas.json (tamaños y versión de cada vista) y src/images/tira-<color|hoy>.webp. Solo necesita numpy y OpenCV.
-La vista «hoy» sale del museo interactivo (pano_actual.webp, con el cielo transparente): se le pone el cielo de la foto coloreada.
+La vista «hoy» sale de repaso/hoy.webp (el pano_actual.webp del museo interactivo ya retocado por repaso_hoy.py, con el cielo transparente): se le pone el cielo de la foto coloreada.
 La «original» (positivos sin montar) va algo desplazada respecto a las otras dos: se endereza con un polinomio suave para que coincidan.
 """
 import hashlib
@@ -21,7 +21,7 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 PUB = RAIZ / 'public'
 SAL = PUB / '360photo-v2'
-HOY = Path(r'E:\projects\Sevilla_museo_interactivo\public\atarazanas\pano_actual.webp')
+HOY = RAIZ / 'python' / 'repaso' / 'hoy.webp'
 HF, VF, EC = 191.0, 95.5, 7.69
 T, CALIDAD = 512, 78
 CUBO = {'color': 11456, 'bn': 11456, 'original': 11456, 'hoy': 3712}
