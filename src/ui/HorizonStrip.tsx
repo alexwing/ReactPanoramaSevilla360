@@ -88,7 +88,7 @@ const HorizonStrip = ({ places, gray }: HorizonStripProps): React.JSX.Element =>
         <img src={pastStrip} alt="" draggable={false} className={gray ? "strip-gray" : ""} />
         {today > 0 && <img src={todayStrip} alt="" draggable={false} style={{ opacity: today }} />}
         {places.map((place) => (
-          <i key={place.id} className={place.past ? "tick-past" : ""} style={{ left: `${percent(place.yaw)}%` }} />
+          <i key={place.id} className={place.seen ? `tick-${place.seen}` : ""} style={{ left: `${percent(place.yaw)}%` }} />
         ))}
         <div ref={frameRef} className="strip-frame" />
       </div>

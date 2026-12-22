@@ -67,7 +67,9 @@
     "scenes": "Versión de la foto antigua"
   },
   "place": {
-    "past": "Ya no existe",
+    "gone": "Ya no existe",
+    "hidden": "Sigue en pie, pero hoy no se ve desde aquí",
+    "later": "Todavía no existía hacia 1866",
     "close": "Cerrar la ficha",
     "nav": "Otros lugares",
     "external": "Este lugar se explica en una página externa.",

@@ -18,7 +18,7 @@ const titleOf = (url: string): string | null => {
 
 export const isWikipedia = (url: string): boolean => titleOf(url) !== null;
 
-const readPage = async (lang: string, title: string, signal: AbortSignal): Promise<WikiPage | null> => {
+const readPage = async (lang: string, title: string): Promise<WikiPage | null> => {
   const query = new URLSearchParams({
     action: "query",
     origin: "*",
@@ -32,21 +32,21 @@ const readPage = async (lang: string, title: string, signal: AbortSignal): Promi
     lllang: "en",
     titles: title.replace(/_/g, " "),
   });
-  const response = await fetch(`https://${lang}.wikipedia.org/w/api.php?${query}`, { signal });
+  const response = await fetch(`https://${lang}.wikipedia.org/w/api.php?${query}`);
   if (!response.ok) throw new Error(`Wikipedia: ${response.status}`);
   const page = Object.values((await response.json()).query.pages as Record<string, WikiPage>)[0];
   return page?.extract ? page : null;
 };
 
 /** Entradilla del artículo (los enlaces son a la Wikipedia en español), en inglés si se pide y existe. */
-export const readWikipedia = async (url: string, lang: string, signal: AbortSignal): Promise<WikiSummary | null> => {
+const readWikipedia = async (url: string, lang: string): Promise<WikiSummary | null> => {
   const title = titleOf(url);
   if (!title) return null;
-  let page = await readPage("es", title, signal);
+  let page = await readPage("es", title);
   let source = url;
   const english = page?.langlinks?.[0]?.["*"];
   if (lang === "en" && english) {
-    const translated = await readPage("en", english, signal);
+    const translated = await readPage("en", english);
     if (translated) {
       page = { ...translated, thumbnail: translated.thumbnail ?? page?.thumbnail };
       source = `https://en.wikipedia.org/wiki/${encodeURIComponent(english.replace(/ /g, "_"))}`;
@@ -54,4 +54,28 @@ export const readWikipedia = async (url: string, lang: string, signal: AbortSign
   }
   if (!page?.extract) return null;
   return { paragraphs: page.extract.split("\n").filter((line) => line.trim()), image: page.thumbnail?.source, url: source };
+};
+
+/** Espera a que la foto esté descargada, sin retener el texto más de 2,5 s si la red va lenta. */
+const imageReady = (source: string): Promise<unknown> => {
+  const image = new Image();
+  image.src = source;
+  return Promise.race([image.decode().catch(() => undefined), new Promise((resolve) => setTimeout(resolve, 2500))]);
+};
+
+const summaries = new Map<string, Promise<WikiSummary | null>>();
+
+/** Texto y foto de la ficha, listos para enseñarse a la vez. Lo ya leído no se vuelve a pedir. */
+export const loadSummary = (url: string, lang: string): Promise<WikiSummary | null> => {
+  const key = `${lang} ${url}`;
+  let summary = summaries.get(key);
+  if (!summary) {
+    summary = readWikipedia(url, lang).then(async (result) => {
+      if (result?.image) await imageReady(result.image);
+      return result;
+    });
+    summary.catch(() => summaries.delete(key));
+    summaries.set(key, summary);
+  }
+  return summary;
 };

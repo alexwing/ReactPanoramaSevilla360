@@ -125,7 +125,7 @@ const Radar = ({ places, selected, onSelect }: RadarProps): React.JSX.Element =>
           return (
             <circle
               key={place.id}
-              className={`radar-place${place.past ? " radar-place-past" : ""}`}
+              className={`radar-place${place.seen ? ` radar-place-${place.seen}` : ""}`}
               cx={x}
               cy={y}
               r={place.id === selected ? dot * 1.6 : dot}
@@ -140,7 +140,7 @@ const Radar = ({ places, selected, onSelect }: RadarProps): React.JSX.Element =>
         <circle className="radar-camera" r={dot * 1.5} />
         {large && (
           <>
-            <text className="radar-river" fontSize={fontSize} textAnchor="middle" transform="translate(-20 -262) rotate(47)">{t("radar.river")}</text>
+            <text className="radar-river" fontSize={fontSize} textAnchor="middle" dominantBaseline="central" transform="translate(-100 -220) rotate(40)">{t("radar.river")}</text>
             {fitLabels(located, selected, fontSize).map(({ place, x, y, anchor }) => (
               <text key={place.id} x={x} y={y} fontSize={fontSize} textAnchor={anchor}>{place.name}</text>
             ))}

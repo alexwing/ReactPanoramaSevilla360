@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import Info from "./components/Info";
 import Panorama from "./components/Panorama";
 import CompareLine from "./compare/CompareLine";
-import { getCompare, setCompare } from "./compare/compareStore";
+import { getCompare, setCompare, useShown } from "./compare/compareStore";
 import type { PanoramaMultiRes } from "./models/Interfaces";
 import panoramas from "./panoramas.json";
 import Dock from "./ui/Dock";
@@ -50,8 +50,10 @@ const Main = (): React.JSX.Element => {
   );
   const scene = scenes.find(({ id }) => id === sceneId) ?? scenes[0];
 
-  const placeIndex = places.findIndex(({ id }) => id === placeId);
-  const place = places[placeIndex];
+  const shown = useShown();
+  // El radar, la tira y las flechas de la ficha solo ofrecen lo que se ve en la época que hay en pantalla
+  const seenPlaces = useMemo(() => places.filter(({ seen }) => !seen || shown === "both" || seen === shown), [places, shown]);
+  const place = places.find(({ id }) => id === placeId);
 
   const selectPlace = useCallback(
     (id: string) => {
@@ -61,6 +63,11 @@ const Main = (): React.JSX.Element => {
       // Se deja en el centro de lo que la ficha no tapa: a la derecha en pantallas anchas, abajo en el móvil
       const { hfov, width, height } = getView();
       const field = Math.min(hfov, width < 760 ? 30 : 45);
+      // Si la cortina iba a dejarlo en la otra época, se aparta lo justo
+      const { mode, today } = getCompare();
+      const line = width < 760 ? 0.5 : 0.5 - 200 / width;
+      if (mode === "curtain" && next.seen === "today") setCompare({ today: Math.max(today, 1.15 - line) });
+      if (mode === "curtain" && next.seen === "past") setCompare({ today: Math.min(today, 0.85 - line) });
       const degrees = field / width;
       goTo(
         width < 760
@@ -71,11 +78,11 @@ const Main = (): React.JSX.Element => {
     [places]
   );
 
-  const closePlace = () => {
+  const closePlace = useCallback(() => {
     const opener = placeId && document.getElementById(`place-${placeId}`);
     setPlaceId(null);
     if (opener) opener.focus({ preventScroll: true });
-  };
+  }, [placeId]);
 
   useEffect(() => {
     // Barra espaciadora sobre el panorama: de hacia 1866 a hoy y vuelta
@@ -108,17 +115,17 @@ const Main = (): React.JSX.Element => {
         onSelectPlace={selectPlace}
       />
       <CompareLine />
-      {radarVisible && <Radar places={placesVisible ? places : []} selected={placeId} onSelect={selectPlace} />}
+      {radarVisible && <Radar places={placesVisible ? seenPlaces : []} selected={placeId} onSelect={selectPlace} />}
       {place && (
         <PlacePanel
           place={place}
-          previous={places[placeIndex - 1]}
-          next={places[placeIndex + 1]}
+          previous={seenPlaces.filter(({ yaw }) => yaw < place.yaw).pop()}
+          next={seenPlaces.find(({ yaw }) => yaw > place.yaw)}
           onSelect={selectPlace}
           onClose={closePlace}
         />
       )}
-      <Dock scenes={scenes} currentScene={scene.id} onSelectScene={setSceneId} places={placesVisible ? places : []} />
+      <Dock scenes={scenes} currentScene={scene.id} onSelectScene={setSceneId} places={placesVisible ? seenPlaces : []} />
       <Info show={showInfo} InfoClose={() => setShowInfo(false)} />
     </main>
   );

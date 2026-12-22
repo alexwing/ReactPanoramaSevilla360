@@ -7,8 +7,10 @@ export interface Place {
   yaw: number;
   pitch: number;
   url: string;
-  /** Ya no existe: se oculta donde se ve la vista actual */
-  past: boolean;
+  /** Época en la que se ve; sin ella, en las dos. Donde no se ve, no se rotula */
+  seen?: "past" | "today";
+  /** Ha desaparecido (los demás que hoy no se ven siguen en pie, tapados por otros edificios) */
+  gone: boolean;
   /** Los principales conservan el rótulo cuando no caben todos */
   main: boolean;
 }
@@ -19,7 +21,8 @@ interface Hotspot {
   yaw: number;
   pitch: number;
   URL: string;
-  cssClass?: string;
+  seen?: "past" | "today";
+  gone?: boolean;
   main?: boolean;
 }
 
@@ -34,13 +37,14 @@ export const usePlaces = (): Place[] => {
         if (!mounted) return;
         setPlaces(
           hotspots
-            .map(({ id, text, yaw, pitch, URL, cssClass, main }) => ({
+            .map(({ id, text, yaw, pitch, URL, seen, gone, main }) => ({
               id,
               name: text,
               yaw,
               pitch,
               url: URL,
-              past: Boolean(cssClass?.includes("past-only")),
+              seen,
+              gone: Boolean(gone),
               main: Boolean(main),
             }))
             .sort((a, b) => a.yaw - b.yaw)

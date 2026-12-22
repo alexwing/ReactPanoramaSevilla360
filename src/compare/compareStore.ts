@@ -30,4 +30,16 @@ export const subscribeCompare = (listener: () => void): (() => void) => {
   };
 };
 
+/** Épocas que hay en pantalla. */
+export type Shown = "past" | "today" | "both";
+
+const getShown = (): Shown => {
+  const { mode, today } = state;
+  if (mode === "fade") return today > 0.5 ? "today" : "past";
+  return today === 0 ? "past" : today === 1 ? "today" : "both";
+};
+
+/** Como useCompare, pero solo vuelve a dibujar cuando cambia la época, no con cada movimiento de la cortina. */
+export const useShown = (): Shown => useSyncExternalStore(subscribeCompare, getShown);
+
 export const useCompare = (): CompareState => useSyncExternalStore(subscribeCompare, getCompare);

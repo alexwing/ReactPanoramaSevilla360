@@ -97,21 +97,23 @@ verde = areas(lambda t: t.get('leisure') in ('park', 'garden') or t.get('landuse
 MONUMENTOS = {
     'hotspot_1': 'Almacén de Maderas del Rey', 'hotspot_3': 'Parroquia de San Vicente', 'hotspot_4': 'Iglesia de la Magdalena', 'hotspot_7': 'Iglesia de la Anunciación', 'hotspot_8': 'Iglesia del Salvador',
     'hotspot_9': 'Iglesia de San Alberto de Sicilia', 'hotspot_10': 'Catedral de Sevilla', 'hotspot_11': 'Iglesia de la Santa Caridad',
-    'hotspot_12': 'Teatro de la Maestranza', 'hotspot_14': 'Real Alcázar de Sevilla', 'hotspot_15': 'Torre de la Plata', 'hotspot_16': 'Real Fábrica de Tabaco de Sevilla',
+    'hotspot_12': 'Teatro de la Maestranza', 'hotspot_14': 'Real Alcázar de Sevilla', 'hotspot_15': 'Torre de la Plata',
+    'hotspot_21': 'Teatro de la Maestranza', 'hotspot_22': 'Monumento a la Tolerancia',
 }
-OSM_ID = {'hotspot_6': '625244894', 'hotspot_17': '28112279'}
+OSM_ID = {'hotspot_6': '625244894', 'hotspot_17': '28112279', 'hotspot_19': '441795089', 'hotspot_20': '70813714'}
+OSM_REL = {'hotspot_16': '1020882'}
 LONLAT = {'hotspot_5': (-5.99485, 37.39895)}
 lugares, formas = {}, []
 fichas = {h['id']: h for h in json.loads((RAIZ / 'public/hotspots.json').read_text(encoding='utf-8'))}
 for i in fichas:
-    g = area(vias[OSM_ID[i]][0]) if i in OSM_ID else edificio(MONUMENTOS[i]) if i in MONUMENTOS else Polygon()
+    g = area(vias[OSM_ID[i]][0]) if i in OSM_ID else relacion(OSM_REL[i]) if i in OSM_REL else edificio(MONUMENTOS[i]) if i in MONUMENTOS else Polygon()
     if not g.is_empty:
         formas.append(g)
         lugares[i] = (g.centroid.x, g.centroid.y)
     elif i in LONLAT:
         lugares[i] = tuple(local(*[[v] for v in LONLAT[i]])[0])
 # Desaparecidos o sin contorno propio: en su dirección, a la distancia del informe de georreferenciación o de la orilla
-for i, d in {'hotspot_13': 415, 'hotspot_18': 345, 'hotspot_19': 560, 'hotspot_20': 500}.items():
+for i, d in {'hotspot_13': 415, 'hotspot_18': 345, 'hotspot_23': 420}.items():
     lugares.setdefault(i, en_direccion(fichas[i]['yaw'], d))
 for i, h in fichas.items():
     if i not in lugares:

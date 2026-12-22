@@ -106,7 +106,7 @@ Los puntos de interés se cargan desde:
 public/hotspots.json
 ```
 
-Cada uno se dibuja como un rótulo con su nombre y abre una ficha. Si la `URL` es de Wikipedia, la ficha trae la entradilla del artículo (en inglés cuando existe); si no, solo el enlace. `main: true` da prioridad al rótulo cuando no caben todos, y la clase `past-only` marca lo que ya no existe.
+Cada uno se dibuja como un rótulo con su nombre y abre una ficha. Si la `URL` es de Wikipedia, la ficha trae la entradilla del artículo (en inglés cuando existe); si no, solo el enlace. `main: true` da prioridad al rótulo cuando no caben todos, `seen` limita el lugar a la época en la que se ve (`past`, hacia 1866; `today`, hoy; sin él, las dos) y `gone: true` marca lo que ha desaparecido, para que la ficha no lo confunda con lo que sigue en pie pero tapado.
 
 Ejemplo:
 

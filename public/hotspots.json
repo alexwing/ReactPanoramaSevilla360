@@ -6,7 +6,8 @@
     "yaw": -71.6,
     "text": "Almacén de maderas del Rey",
     "URL": "https://tuguiadesevilla.com/antiguo-almacen-maderas-rey-sevilla/",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info past-only"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
   },
   {
     "id": "hotspot_2",
@@ -15,7 +16,9 @@
     "yaw": -65.7,
     "text": "Monumento a la Santísima Trinidad",
     "URL": "http://culturadesevilla.blogspot.com/2019/09/el-desaparecido-monumento-la-santisima.html",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info past-only"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past",
+    "gone": true
   },
   {
     "id": "hotspot_3",
@@ -24,13 +27,14 @@
     "yaw": -53.8,
     "text": "Iglesia de San Vicente",
     "URL": "https://es.wikipedia.org/wiki/Iglesia_de_San_Vicente_(Sevilla)",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
   },
   {
     "id": "hotspot_4",
     "type": "info",
-    "pitch": 0.9,
-    "yaw": -45.8,
+    "pitch": 1.6,
+    "yaw": -44.7,
     "text": "Iglesia de Santa María Magdalena",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Mar%C3%ADa_Magdalena_(Sevilla)",
@@ -39,8 +43,8 @@
   {
     "id": "hotspot_5",
     "type": "info",
-    "pitch": 0.3,
-    "yaw": -43,
+    "pitch": 1.5,
+    "yaw": -42,
     "text": "Torre de Don Fadrique",
     "URL": "https://es.wikipedia.org/wiki/Torre_de_Don_Fadrique_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
@@ -62,13 +66,14 @@
     "yaw": -21.4,
     "text": "Iglesia de la Anunciación",
     "URL": "https://es.wikipedia.org/wiki/Iglesia_de_la_Anunciaci%C3%B3n_(Sevilla)",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
   },
   {
     "id": "hotspot_8",
     "type": "info",
-    "pitch": 1.5,
-    "yaw": -12.4,
+    "pitch": 2.0,
+    "yaw": -13,
     "text": "Iglesia del Salvador",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Iglesia_del_Salvador_(Sevilla)",
@@ -86,8 +91,8 @@
   {
     "id": "hotspot_10",
     "type": "info",
-    "pitch": 4.8,
-    "yaw": 10.5,
+    "pitch": 4.5,
+    "yaw": 9.5,
     "text": "Catedral de Sevilla",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Catedral_de_Sevilla",
@@ -100,7 +105,8 @@
     "yaw": 21.5,
     "text": "Iglesia y Hospital de la Caridad",
     "URL": "https://es.wikipedia.org/wiki/Iglesia_y_Hospital_de_la_Caridad_(Sevilla)",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
   },
   {
     "id": "hotspot_12",
@@ -109,7 +115,9 @@
     "yaw": 21.5,
     "text": "Real Maestranza de Artillería",
     "URL": "https://es.wikipedia.org/wiki/Real_Maestranza_de_Artiller%C3%ADa_de_Sevilla",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info past-only"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past",
+    "gone": true
   },
   {
     "id": "hotspot_13",
@@ -118,7 +126,9 @@
     "yaw": 30.6,
     "text": "Aduana de Sevilla",
     "URL": "https://es.wikipedia.org/wiki/Aduana_de_Sevilla",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past",
+    "gone": true
   },
   {
     "id": "hotspot_14",
@@ -127,7 +137,8 @@
     "yaw": 32.5,
     "text": "Real Alcázar",
     "URL": "https://es.wikipedia.org/wiki/Real_Alc%C3%A1zar_de_Sevilla",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
   },
   {
     "id": "hotspot_15",
@@ -136,7 +147,8 @@
     "yaw": 37.5,
     "text": "Torre de la Plata",
     "URL": "https://es.wikipedia.org/wiki/Torre_de_la_Plata",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
   },
   {
     "id": "hotspot_16",
@@ -145,13 +157,14 @@
     "yaw": 50.1,
     "text": "Real Fábrica de Tabacos",
     "URL": "https://es.wikipedia.org/wiki/Real_F%C3%A1brica_de_Tabacos_de_Sevilla",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
   },
   {
     "id": "hotspot_17",
     "type": "info",
     "pitch": 2.9,
-    "yaw": 54.4,
+    "yaw": 53.6,
     "text": "Torre del Oro",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Torre_del_Oro",
@@ -164,7 +177,9 @@
     "yaw": 62.5,
     "text": "Desembocadura del Tagarete",
     "URL": "https://es.wikipedia.org/wiki/Tagarete_(arroyo)",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info past-only"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past",
+    "gone": true
   },
   {
     "id": "hotspot_19",
@@ -184,6 +199,49 @@
     "text": "Convento de los Remedios",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Convento_de_los_Remedios_(Sevilla)",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past"
+  },
+  {
+    "id": "hotspot_21",
+    "type": "info",
+    "pitch": 3.1,
+    "yaw": 19.5,
+    "text": "Teatro de la Maestranza",
+    "main": true,
+    "URL": "https://es.wikipedia.org/wiki/Teatro_de_la_Maestranza",
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "today"
+  },
+  {
+    "id": "hotspot_22",
+    "type": "info",
+    "pitch": -2.0,
+    "yaw": -64,
+    "text": "Monumento a la Tolerancia",
+    "URL": "https://es.wikipedia.org/wiki/Monumento_a_la_tolerancia",
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "today"
+  },
+  {
+    "id": "hotspot_23",
+    "type": "info",
+    "pitch": -1.3,
+    "yaw": 70.5,
+    "text": "Puente de San Telmo",
+    "main": true,
+    "URL": "https://es.wikipedia.org/wiki/Puente_de_San_Telmo",
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "today"
+  },
+  {
+    "id": "hotspot_24",
+    "type": "info",
+    "pitch": 2.6,
+    "yaw": 65.4,
+    "text": "Plaza de España",
+    "URL": "https://es.wikipedia.org/wiki/Plaza_de_Espa%C3%B1a_(Sevilla)",
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "today"
   }
 ]

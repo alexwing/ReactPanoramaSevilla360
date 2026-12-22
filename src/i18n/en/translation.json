@@ -67,7 +67,9 @@
     "scenes": "Version of the old photograph"
   },
   "place": {
-    "past": "No longer standing",
+    "gone": "No longer standing",
+    "hidden": "Still standing, but hidden from here today",
+    "later": "Not yet built around 1866",
     "close": "Close",
     "nav": "Other places",
     "external": "This place is described on an external page, in Spanish.",

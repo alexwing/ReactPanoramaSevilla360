@@ -56,9 +56,10 @@ const PlaceLayer = ({ places, selected, onSelect }: PlaceLayerProps): React.JSX.
         const x = width / 2 + (across / depth) * scale;
         const y = height / 2 - ((Math.sin(elevation) * cos - ahead * sin) / depth) * scale;
         const behind = depth < 0.05;
-        const gone = place.past && (mode === "fade" ? today > 0.5 : today === 1 || x / width > 1 - today);
-        element.style.visibility = behind || gone ? "hidden" : "";
-        if (behind || gone) return;
+        const era = (mode === "fade" ? today > 0.5 : today === 1 || (today > 0 && x / width > 1 - today)) ? "today" : "past";
+        const hidden = behind || (place.seen !== undefined && place.seen !== era);
+        element.style.visibility = hidden ? "hidden" : "";
+        if (hidden) return;
 
         element.style.transform = `translate(${x}px, ${y}px)`;
         const label = { left: x - labelWidth / 2 - 5, right: x + labelWidth / 2 + 5 };
@@ -87,7 +88,7 @@ const PlaceLayer = ({ places, selected, onSelect }: PlaceLayerProps): React.JSX.
           key={place.id}
           id={`place-${place.id}`}
           type="button"
-          className={`place${place.past ? " place-past" : ""}`}
+          className={`place${place.seen ? ` place-${place.seen}` : ""}`}
           aria-pressed={selected === place.id}
           onMouseDown={(event) => {
             // Si se arrastra empezando sobre un rótulo, el panorama se mueve igual
