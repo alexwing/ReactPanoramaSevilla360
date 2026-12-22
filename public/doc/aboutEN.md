@@ -1,11 +1,60 @@
-Conversion of a 360º photo from pictures taken by Jean Laurent, the French photographer who lived in Spain and took 7 snapshots to form a large panorama of the river and its surroundings.
+Around 1866, someone carried a huge camera and a handful of glass plates up to a rooftop in Triana. Across the river lay Seville: the moored sailing ships, the Giralda, the Torre del Oro. Seven photographs later, the whole riverbank had been saved. This website takes you up to that rooftop.
 
-Jean Laurent was a French photographer who settled in Spain in 1843. In 1856, Laurent opened a studio in Madrid, which became one of the most important in the city. Laurent was one of the first photographers to use the stereoscope technique in Spain. He was one of the most prolific photographers in Spain in the 19th century. His work covers a wide range of subjects, including portraits, city and landscape views, and photographs of architecture and art. Laurent was one of the first photographers to document Spain's architecture and landscape, and his work is an important source for the study of 19th-century Spanish history and culture.
+## Seven sheets of glass
 
-Regarding this panorama, the French photographer took 7 snapshots to form a large panorama of the river and its surroundings. The original photos are usually dated to 1866, and they predate the autumn of 1868 if the date given for the demolition of the Holy Trinity monument, still standing in them, is correct. They show a panoramic view of the city from the Guadalquivir River taken from the current Betis Street, probably from the roof or terrace of a house. It includes the ships in the port, the buildings and streets of the city, and the surrounding landscape. The exposure time of the photograph was very long, so we see a person in two positions: looking at the photographer and gazing at the river. This gives the impression of seeing a ghostly image. It is a fabulous journey into the past.
+The photographer was **Jean Laurent**, a Frenchman who had lived in Spain since 1843 and ran one of Madrid's great studios. He turned the camera plate by plate, from the Triana bridge round to Calle Betis, so precisely that the seven photos almost fit together by themselves.
 
-To stitch the photos together and form the panorama, surprisingly the images were correctly aligned, so not many adjustments were needed, only removing imperfections, dust, and scratches that existed in the original photos. Jean Laurent was an exceptional photographer, and his photos were taken with great precision. However, to be honest, the final version I am using is not the one I stitched together, but a version provided by Javier Marquéz, a colleague from when I worked at Cyan Animatica. He had already stitched the photos and removed the imperfections from a higher quality version than the one I had.
+![Three of the seven plates as they survive today: worn edges, and skies masked by hand so that they would print clean.](./info/placas.webp)
 
-To colorize the photo, it was divided into small sections and colored using different artificial intelligence tools. Then they were stitched together to form the final image, some parts were manually adjusted and colored, and a believable sky was added. Some of these tools include palette.fm, hotpot.ai, and 9may.mail.ru/restoration.
+Each shot needed several seconds of stillness, and a river is never still. That is why some boats have turned to smoke, and why one person even appears in two places. Look for them: it is part of the charm.
 
-For the lower part, different artificial intelligence tools were used: freepick (upscaler, reimagine) and magnific.ai. First, rough sketches were made and then passed several times through different AI programs to make them more realistic. Then super-resolution was applied to achieve higher quality. It should be noted that this recreation of the lower part is an interpretation that might not be accurate. The two images below are views of Betis Street from the same period. I tried to give it a similar appearance, but it should not be taken as a realistic representation.
+And the date? Laurent left none. The catalogue of the Spanish heritage photo archive (Fototeca del Patrimonio Histórico), which keeps the plates, places them around 1866. The picture itself helps: the Holy Trinity monument, usually said to have been pulled down in 1868, is still standing.
+
+## Where was the camera?
+
+The photo will tell you, if you ask it the right way. The Giralda, the Torre del Oro and the bridge are still where they were. Measure the direction and height at which each one appears and only one place is left: a rooftop by Calle Betis, near the church of Santa Ana, about 17 metres above sea level. The margin of error is about four metres.
+
+![Lines from that spot to the landmarks that give the position away. In yellow, what the panorama covers. Map: © OpenStreetMap contributors.](./info/mapa.svg)
+
+## From grey to colour
+
+First the plates were joined, and the dust and scratches cleaned away. Then the image was coloured area by area, retouched by hand and given a sky. The tones are a plausible suggestion: the plates recorded none.
+
+![Drag the line: the photograph on the left, the colour version on the right.](./info/color-antes.webp "./info/color-despues.webp")
+
+## The missing riverbank
+
+The plates end just where the view below the rooftop begins. To let you look down, that part had to be rebuilt, and the first version was pure imagination: a paved quay, bushes, an agave. It looked nice, but it was not Triana's riverbank.
+
+So it was time to play detective. The first clue was in a corner of the first plate:
+
+![A dirt street, a stone parapet, a heap of stones and the top of a ramp down to the river. A local sits on the wall; on the left, a boat that would not keep still.](./info/pista.webp)
+
+Two other photographs by Laurent show the same bank from outside:
+
+![From Triana: the street was bare earth, with carts, mules and heaps of stone.](./info/1860_01.webp)
+![From the Torre del Oro: Triana's river wall, with its stone ramps and grassy slope.](./info/1860_02.webp)
+
+With those clues everything was redone: the dirt street, the parapet, the ramp and the surrounding roofs, each at the distance the photos suggest.
+
+![Drag the line: the imagined bank on the left; on the right, the one rebuilt from the photographs.](./info/orilla-antes.webp "./info/orilla-despues.webp")
+
+## The same window, today
+
+One question was bound to come up: what would Laurent see if he went back to his rooftop? To answer it, today's city was built in 3D from maps, land registry data and aerial photographs, and the camera was placed at the same spot. That model says which building goes where. On top of it, with real photographs as reference, today's view was composed.
+
+![Drag the line: the 3D city on the left, the finished view on the right.](./info/hoy-antes.webp "./info/hoy-despues.webp")
+
+The comparison hides a surprise right below you: where the photo lets us measure it, the street was about nine metres wide. Today there are nearly thirty between the houses and the wall.
+
+## What is photograph and what is not
+
+- **By Laurent:** everything on the 1866 horizon, including the city, the quays and the ships in the distance.
+- **Reconstruction:** the lower part, with the nearby street and roofs, the water in the foreground and the hulls of the closest sailing ships. The stretch right in front of the house appears in no known photo, so there the wall follows the curve of today's.
+- **Today's view** is also a recreation, not a photo taken on a particular day.
+
+Want to see the border? Choose “Black and white” and look down: where the image turns pale, Laurent ends and the reconstruction begins.
+
+## Thank you
+
+To **Javier Márquez**, a colleague at Cyan Animática, who joined and cleaned the plates from a better copy than mine. And to Jean Laurent, for climbing up to the rooftop that afternoon, or that morning.

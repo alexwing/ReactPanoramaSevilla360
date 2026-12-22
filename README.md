@@ -4,9 +4,9 @@ Experiencia panorámica 360 del Guadalquivir a su paso por Sevilla, reconstruida
 
 El proyecto muestra varias versiones del panorama, permite cambiar de idioma, comparar dos vistas cualesquiera (color, blanco y negro, original y hoy), activar u ocultar los lugares y abrir la ficha de cada uno con la entradilla de Wikipedia.
 
-![Sevilla 360](./public/ogimage.jpg)
+![Sevilla 360](./public/compartir-1866-hoy.jpg)
 
-Demo pública: pendiente de configurar en el subdominio dedicado.
+Web publicada: https://sevilla360.mappuzzle.xyz
 
 ## Stack
 
@@ -56,7 +56,23 @@ npm run dev        # servidor local de Vite
 npm run build      # build de producción en ./build
 npm run preview    # previsualiza el build
 npm run typecheck  # validación TypeScript sin emitir archivos
+npm run deploy     # build limpio en ./dist y publicación en el VPS
 ```
+
+## Despliegue
+
+```bash
+npm run deploy -- --dry-run   # ensayo: construye, sube a una carpeta provisional, comprueba y la borra
+npm run deploy                # publica
+```
+
+Construye en `dist/`, copia de `public/` solo lo que usa la web (lista `PUBLIC` de `scripts/deploy.mjs`), lo sube por SSH junto a la versión publicada, comprueba cada fichero y cambia una carpeta por otra. Si la web nueva no responde bien, restaura la anterior; si responde, la borra. Un fichero nuevo de `public/` hay que añadirlo a esa lista.
+
+Necesita acceso SSH por clave al host `vps` de `~/.ssh/config`; se cambia con `DEPLOY_HOST`, `DEPLOY_DIR` y `DEPLOY_URL`.
+
+## Textos e ilustraciones de «Acerca de»
+
+Los textos están en `public/doc/about{ES,EN}.md` y las ilustraciones en `public/info/`, que genera `python python/ilustraciones.py`. En el Markdown, `![pie](a.webp "b.webp")` dibuja un comparador con las dos imágenes, y varias imágenes en el mismo párrafo se ponen en columnas.
 
 ## Estructura
 

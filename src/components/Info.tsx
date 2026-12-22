@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import "../i18n/config";
 import { useTranslation } from "react-i18next";
-import ReactMarkdown from "react-markdown";
+import Story from "./Story";
 
 import { getLang } from "../lib/Utils";
 import { Heart, Github } from "react-bootstrap-icons";
@@ -74,15 +74,7 @@ function Info({ show = false, InfoClose }: InfoProps): React.JSX.Element | null 
           <Modal.Title id="info-title">{t("topMenu.title")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <ReactMarkdown>{markdown}</ReactMarkdown>
-          <div className="old-views">
-            {(["caption1", "caption2"] as const).map((caption, index) => (
-              <figure key={caption}>
-                <img src={`./images/1860_0${index + 1}.jpg`} alt="" />
-                <figcaption>{t(`info.${caption}`)}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <Story>{markdown}</Story>
           <div className="share">
               <h3>{t("info.share")}</h3>
               <EmailShareButton url={url} subject={title} body={quote}>
