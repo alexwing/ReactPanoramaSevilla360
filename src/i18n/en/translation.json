@@ -37,12 +37,15 @@
   "scene": {
     "original": "Original",
     "bn": "Black and white",
-    "color": "Colour"
+    "color": "Colour",
+    "hoy": "Today"
   },
   "compare": {
     "past": "Around 1866",
     "today": "Today",
-    "slider": "From around 1866 to today",
+    "slider": "From {{from}} to {{to}}",
+    "from": "Left view",
+    "to": "Right view",
     "mode": "Comparison mode",
     "curtain": "Curtain",
     "fade": "Fade"
@@ -63,8 +66,7 @@
     "river": "Guadalquivir"
   },
   "dock": {
-    "label": "Panorama controls",
-    "scenes": "Version of the old photograph"
+    "label": "Panorama controls"
   },
   "place": {
     "gone": "No longer standing",

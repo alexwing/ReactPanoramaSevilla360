@@ -37,12 +37,15 @@
   "scene": {
     "original": "Original",
     "bn": "Blanco y negro",
-    "color": "Color"
+    "color": "Color",
+    "hoy": "Hoy"
   },
   "compare": {
     "past": "Hacia 1866",
     "today": "Hoy",
-    "slider": "De hacia 1866 a hoy",
+    "slider": "De {{from}} a {{to}}",
+    "from": "Vista de la izquierda",
+    "to": "Vista de la derecha",
     "mode": "Modo de comparación",
     "curtain": "Cortina",
     "fade": "Fundido"
@@ -63,8 +66,7 @@
     "river": "Guadalquivir"
   },
   "dock": {
-    "label": "Mandos del panorama",
-    "scenes": "Versión de la foto antigua"
+    "label": "Mandos del panorama"
   },
   "place": {
     "gone": "Ya no existe",

@@ -4,7 +4,7 @@ import ReactPannellum, {
   type ReactPannellumConfig,
   type PannellumViewerApi,
 } from "react-pannellum";
-import TodayLayer, { type RawViewer } from "./TodayLayer";
+import CompareLayer, { type RawViewer } from "./CompareLayer";
 import { attachFreeCamera } from "./freeCamera";
 import { attachPhotoMargin } from "./photoMargin";
 import { setActiveViewer, setView } from "./viewStore";
@@ -23,8 +23,8 @@ export interface PanoramaViewerProps {
   id: string;
   sceneId: string;
   multiResScene: PanoramaViewerMultiRes;
-  /** Foto actual con el mismo encuadre, para el comparador */
-  todayMultiRes?: PanoramaViewerMultiRes;
+  /** Segunda vista, con el mismo encuadre, para el comparador */
+  compareMultiRes?: PanoramaViewerMultiRes;
   config?: Record<string, unknown>;
   className?: string;
   /** Lo que va dentro del visor, por encima de las fotos: recibe la rueda y los gestos del visor */
@@ -95,7 +95,7 @@ const PanoramaViewer = ({
   id,
   sceneId,
   multiResScene,
-  todayMultiRes,
+  compareMultiRes,
   config = {},
   className = "panorama",
   children,
@@ -149,8 +149,8 @@ const PanoramaViewer = ({
       type="multires"
     >
       <PannellumApiBridge viewerApiRef={viewerApiRef} />
-      {todayMultiRes && (
-        <TodayLayer id={id} multiRes={todayMultiRes} config={config} getMain={getMainViewer} />
+      {compareMultiRes && (
+        <CompareLayer key={compareMultiRes.basePath} id={id} multiRes={compareMultiRes} config={config} getMain={getMainViewer} />
       )}
       {children}
     </ReactPannellum>

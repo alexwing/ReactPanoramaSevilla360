@@ -8,7 +8,7 @@ import type { Place } from "../ui/places";
 interface PanoramaProps {
   id: string;
   multiResScene: PanoramaMultiRes;
-  todayMultiRes?: PanoramaMultiRes;
+  compareMultiRes?: PanoramaMultiRes;
   places: Place[];
   selectedPlace: string | null;
   onSelectPlace: (id: string) => void;
@@ -17,7 +17,7 @@ interface PanoramaProps {
 const Panorama = ({
   id,
   multiResScene,
-  todayMultiRes,
+  compareMultiRes,
   places,
   selectedPlace,
   onSelectPlace,
@@ -52,7 +52,7 @@ const Panorama = ({
       id={id}
       sceneId={`reacpanorama_sceneId__${multiResScene.id}`}
       multiResScene={multiResScene}
-      todayMultiRes={todayMultiRes}
+      compareMultiRes={compareMultiRes}
       config={config}
     >
       <PlaceLayer places={places} selected={selectedPlace} onSelect={onSelectPlace} />

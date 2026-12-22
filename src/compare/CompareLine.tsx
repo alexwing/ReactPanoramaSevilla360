@@ -1,20 +1,22 @@
 import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "react-bootstrap-icons";
-import { setCompare, useCompare } from "./compareStore";
+import { eraOf, setCompare, useCompare } from "./compareStore";
 
-/** Línea arrastrable de la cortina. Con todo en «hacia 1866» asoma por la derecha para que se vea que se puede tirar de ella. */
+/** Línea arrastrable de la cortina. La primera vista queda a su izquierda y la segunda a su derecha, como sus desplegables. Con todo en la primera asoma por el borde derecho. */
 const CompareLine = (): React.JSX.Element | null => {
   const { t } = useTranslation();
-  const { mode, today } = useCompare();
+  const { mode, from, to, mix } = useCompare();
   const dragging = useRef(false);
   if (mode !== "curtain") return null;
+  // Entre épocas basta con la fecha; dentro de la misma, qué versión es cada una
+  const title = (view: typeof from) => t(eraOf(from) !== eraOf(to) ? `compare.${eraOf(view)}` : `scene.${view}`);
 
   return (
     <div
       className="compare-line"
-      style={{ left: `${(1 - today) * 100}%` }}
-      data-both={today > 0.02 && today < 0.98}
+      style={{ left: `${(1 - mix) * 100}%` }}
+      data-both={mix > 0.02 && mix < 0.98}
       aria-hidden="true"
       onPointerDown={(event) => {
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -22,7 +24,7 @@ const CompareLine = (): React.JSX.Element | null => {
       }}
       onPointerMove={(event) => {
         const area = event.currentTarget.parentElement?.getBoundingClientRect();
-        if (dragging.current && area) setCompare({ today: 1 - (event.clientX - area.left) / area.width });
+        if (dragging.current && area) setCompare({ mix: 1 - (event.clientX - area.left) / area.width });
       }}
       onPointerUp={() => { dragging.current = false; }}
       onPointerCancel={() => { dragging.current = false; }}
@@ -31,8 +33,8 @@ const CompareLine = (): React.JSX.Element | null => {
         document.querySelector(".panorama")?.dispatchEvent(new WheelEvent("wheel", event.nativeEvent));
       }}
     >
-      <span className="compare-tag compare-tag-past">{t("compare.past")}</span>
-      <span className="compare-tag compare-tag-today">{t("compare.today")}</span>
+      <span className="compare-tag compare-tag-from">{title(from)}</span>
+      <span className="compare-tag compare-tag-to">{title(to)}</span>
       <span className="compare-grip"><ChevronLeft /><ChevronRight /></span>
     </div>
   );

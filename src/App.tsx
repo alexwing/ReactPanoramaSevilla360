@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import Info from "./components/Info";
 import Panorama from "./components/Panorama";
 import CompareLine from "./compare/CompareLine";
-import { getCompare, setCompare, useShown } from "./compare/compareStore";
+import { eraOf, getCompare, setCompare, useShown, useSides, viewIds, type ViewId } from "./compare/compareStore";
 import type { PanoramaMultiRes } from "./models/Interfaces";
 import panoramas from "./panoramas.json";
 import Dock from "./ui/Dock";
@@ -29,26 +29,19 @@ const toMultiRes = (id: string, key: string, title: string, view: keyof typeof p
   };
 };
 
-const todayMultiRes = toMultiRes("today", "scene_today", "", "hoy");
-
 const Main = (): React.JSX.Element => {
   const { t } = useTranslation();
   const places = usePlaces();
-  const [sceneId, setSceneId] = useState("1");
   const [placesVisible, setPlacesVisible] = useState(true);
   const [radarVisible, setRadarVisible] = useState(true);
   const [placeId, setPlaceId] = useState<string | null>(null);
   const [showInfo, setShowInfo] = useState(false);
 
-  const scenes = useMemo(
-    () => [
-      toMultiRes("1", "scene_color", t("scene.color"), "color"),
-      toMultiRes("2", "scene_bn", t("scene.bn"), "bn"),
-      toMultiRes("3", "scene_original", t("scene.original"), "original"),
-    ],
+  const { from, to } = useSides();
+  const views = useMemo(
+    () => Object.fromEntries(viewIds.map((id) => [id, toMultiRes(id, `scene_${id}`, t(`scene.${id}`), id)])) as Record<ViewId, PanoramaMultiRes>,
     [t]
   );
-  const scene = scenes.find(({ id }) => id === sceneId) ?? scenes[0];
 
   const shown = useShown();
   // El radar, la tira y las flechas de la ficha solo ofrecen lo que se ve en la época que hay en pantalla
@@ -64,10 +57,11 @@ const Main = (): React.JSX.Element => {
       const { hfov, width, height } = getView();
       const field = Math.min(hfov, width < 760 ? 30 : 45);
       // Si la cortina iba a dejarlo en la otra época, se aparta lo justo
-      const { mode, today } = getCompare();
-      const line = width < 760 ? 0.5 : 0.5 - 200 / width;
-      if (mode === "curtain" && next.seen === "today") setCompare({ today: Math.max(today, 1.15 - line) });
-      if (mode === "curtain" && next.seen === "past") setCompare({ today: Math.min(today, 0.85 - line) });
+      const { mode, from, to, mix } = getCompare();
+      const at = width < 760 ? 0.5 : 0.5 - 200 / width;
+      if (mode === "curtain" && next.seen && eraOf(from) !== eraOf(to)) {
+        setCompare({ mix: eraOf(to) === next.seen ? Math.max(mix, 1.15 - at) : Math.min(mix, 0.85 - at) });
+      }
       const degrees = field / width;
       goTo(
         width < 760
@@ -85,12 +79,12 @@ const Main = (): React.JSX.Element => {
   }, [placeId]);
 
   useEffect(() => {
-    // Barra espaciadora sobre el panorama: de hacia 1866 a hoy y vuelta
+    // Barra espaciadora sobre el panorama: de la primera vista a la segunda y vuelta
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement;
       if (event.code !== "Space" || !(target === document.body || target.classList.contains("panorama"))) return;
       event.preventDefault();
-      setCompare({ today: getCompare().today > 0.5 ? 0 : 1 });
+      setCompare({ mix: getCompare().mix > 0.5 ? 0 : 1 });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -106,10 +100,10 @@ const Main = (): React.JSX.Element => {
         onInfo={() => setShowInfo(true)}
       />
       <Panorama
-        id={`panorama_id_${scene.id}`}
-        key={`panorama_key_${scene.id}`}
-        multiResScene={scene}
-        todayMultiRes={todayMultiRes}
+        id={`panorama_id_${from}`}
+        key={`panorama_key_${from}`}
+        multiResScene={views[from]}
+        compareMultiRes={views[to]}
         places={places}
         selectedPlace={placeId}
         onSelectPlace={selectPlace}
@@ -125,7 +119,7 @@ const Main = (): React.JSX.Element => {
           onClose={closePlace}
         />
       )}
-      <Dock scenes={scenes} currentScene={scene.id} onSelectScene={setSceneId} places={placesVisible ? seenPlaces : []} />
+      <Dock places={placesVisible ? seenPlaces : []} />
       <Info show={showInfo} InfoClose={() => setShowInfo(false)} />
     </main>
   );

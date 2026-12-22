@@ -1,4 +1,4 @@
-import type { RawViewer } from "./TodayLayer";
+import type { RawViewer } from "./CompareLayer";
 import { photoEdges } from "./photoFrame";
 
 /**

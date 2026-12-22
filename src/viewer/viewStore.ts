@@ -1,4 +1,4 @@
-import type { RawViewer } from "./TodayLayer";
+import type { RawViewer } from "./CompareLayer";
 import { photoEdges } from "./photoFrame";
 
 /** Cámara del visor. Vive fuera de React porque cambia en cada fotograma y sobrevive al cambio de escena. */

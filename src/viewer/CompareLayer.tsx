@@ -27,7 +27,7 @@ export interface RawViewer {
   getConfig: () => { yaw: number; pitch: number; hfov: number; minHfov: number; maxHfov: number };
 }
 
-const TodayBridge = ({ getMain }: { getMain: () => RawViewer | null }): null => {
+const CompareBridge = ({ getMain }: { getMain: () => RawViewer | null }): null => {
   const api = usePannellum();
 
   useEffect(() => {
@@ -36,26 +36,26 @@ const TodayBridge = ({ getMain }: { getMain: () => RawViewer | null }): null => 
     const link = (): boolean => {
       const main = getMain();
       const mainRenderer = main?.getRenderer();
-      const todayRenderer = (api.getViewer() as unknown as RawViewer | null)?.getRenderer();
-      if (!main || !mainRenderer || !todayRenderer) return false;
+      const otherRenderer = (api.getViewer() as unknown as RawViewer | null)?.getRenderer();
+      if (!main || !mainRenderer || !otherRenderer) return false;
 
       const mainCanvas = mainRenderer.getCanvas();
       const layer = document.createElement("div");
       layer.className = "compare-layer";
-      layer.append(todayRenderer.getCanvas());
+      layer.append(otherRenderer.getCanvas());
       mainCanvas.after(layer);
 
       // El segundo visor no dibuja por su cuenta: lo hace justo detrás del principal, con la misma cámara y en el mismo fotograma
       const mainRender = mainRenderer.render;
-      const todayRender = todayRenderer.render;
+      const otherRender = otherRenderer.render;
       let frame = 0;
       let last: Parameters<Render> | null = null;
 
       const draw = () => {
-        if (getCompare().today <= 0 || !last) return;
-        todayRender.apply(todayRenderer, last);
+        if (getCompare().mix <= 0 || !last) return;
+        otherRender.apply(otherRenderer, last);
         // Las teselas llegan de una en una: se sigue dibujando hasta tenerlas todas, aunque la cámara esté quieta
-        if (todayRenderer.isLoading() && !frame) {
+        if (otherRenderer.isLoading() && !frame) {
           frame = window.requestAnimationFrame(() => {
             frame = 0;
             draw();
@@ -63,7 +63,7 @@ const TodayBridge = ({ getMain }: { getMain: () => RawViewer | null }): null => 
         }
       };
 
-      todayRenderer.render = () => undefined;
+      otherRenderer.render = () => undefined;
       mainRenderer.render = (...args) => {
         last = args;
         const result = mainRender.apply(mainRenderer, args);
@@ -72,10 +72,10 @@ const TodayBridge = ({ getMain }: { getMain: () => RawViewer | null }): null => 
       };
 
       const applyCompare = () => {
-        const { mode, today } = getCompare();
-        layer.style.display = today > 0 ? "" : "none";
-        layer.style.opacity = mode === "fade" ? String(today) : "";
-        layer.style.clipPath = mode === "curtain" ? `inset(0 0 0 ${(1 - today) * 100}%)` : "";
+        const { mode, mix } = getCompare();
+        layer.style.display = mix > 0 ? "" : "none";
+        layer.style.opacity = mode === "fade" ? String(mix) : "";
+        layer.style.clipPath = mode === "curtain" ? `inset(0 0 0 ${(1 - mix) * 100}%)` : "";
         draw();
       };
 
@@ -88,7 +88,7 @@ const TodayBridge = ({ getMain }: { getMain: () => RawViewer | null }): null => 
         unsubscribe();
         window.cancelAnimationFrame(frame);
         mainRenderer.render = mainRender;
-        todayRenderer.render = todayRender;
+        otherRenderer.render = otherRender;
         layer.remove();
       };
       return true;
@@ -112,22 +112,22 @@ const TodayBridge = ({ getMain }: { getMain: () => RawViewer | null }): null => 
   return null;
 };
 
-interface TodayLayerProps {
+interface CompareLayerProps {
   id: string;
   multiRes: PanoramaViewerMultiRes;
   config: Record<string, unknown>;
   getMain: () => RawViewer | null;
 }
 
-/** Foto actual sobre el panorama principal. No se carga nada hasta que se mueve el deslizador por primera vez. */
-const TodayLayer = ({ id, multiRes, config, getMain }: TodayLayerProps): React.JSX.Element | null => {
-  const [wanted, setWanted] = useState(() => getCompare().today > 0);
+/** Segunda vista del comparador, sobre el panorama principal. No se carga mientras no se vea nada de ella. */
+const CompareLayer = ({ id, multiRes, config, getMain }: CompareLayerProps): React.JSX.Element | null => {
+  const [wanted, setWanted] = useState(() => getCompare().mix > 0);
   const configRef = useRef(config as unknown as ReactPannellumConfig);
 
   useEffect(() => {
     if (wanted) return;
     return subscribeCompare(() => {
-      if (getCompare().today > 0) setWanted(true);
+      if (getCompare().mix > 0) setWanted(true);
     });
   }, [wanted]);
 
@@ -136,15 +136,15 @@ const TodayLayer = ({ id, multiRes, config, getMain }: TodayLayerProps): React.J
   return (
     <ReactPannellum
       className="compare-source"
-      id={`${id}_today`}
-      sceneId={`${id}_today_scene`}
+      id={`${id}_compare`}
+      sceneId={`${id}_compare_scene`}
       config={configRef.current}
       multiRes={multiRes}
       type="multires"
     >
-      <TodayBridge getMain={getMain} />
+      <CompareBridge getMain={getMain} />
     </ReactPannellum>
   );
 };
 
-export default TodayLayer;
+export default CompareLayer;

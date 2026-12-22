@@ -93,26 +93,28 @@ const PlacePanel = ({ place, previous, next, onSelect, onClose }: PlacePanelProp
       <div className="place-body" key={place.id}>
         {!external && status === "loading" && <div className="place-skeleton place-skeleton-image" />}
         {summary?.image && <img className="place-reveal" src={summary.image} alt="" />}
-        {note && <p className="place-era">{t(note)}</p>}
-        <h2 id="place-title" ref={headingRef} tabIndex={-1}>{place.name}</h2>
-        {external ? (
-          <p>{t("place.external")}</p>
-        ) : (
-          <div aria-live="polite" aria-busy={status === "loading"}>
-            {status === "loading" && (
-              <>
-                <span className="visually-hidden">{t("common.loading")}</span>
-                {[100, 94, 98, 90, 60].map((width) => <div key={width} className="place-skeleton place-skeleton-line" style={{ width: `${width}%` }} />)}
-              </>
-            )}
-            {status === "error" && <p className="place-note">{t("wikiInfo.notFound")}</p>}
-            {summary?.paragraphs.map((paragraph, index) => <p key={index} className="place-reveal">{paragraph}</p>)}
-          </div>
-        )}
-        <a href={source} target="_blank" rel="noreferrer">
-          {external ? t("place.readAt", { site: new URL(place.url).hostname.replace(/^www\./, "") }) : t("place.readWikipedia")}
-          <BoxArrowUpRight aria-hidden="true" />
-        </a>
+        <div className="place-text">
+          {note && <p className="place-era">{t(note)}</p>}
+          <h2 id="place-title" ref={headingRef} tabIndex={-1}>{place.name}</h2>
+          {external ? (
+            <p>{t("place.external")}</p>
+          ) : (
+            <div aria-live="polite" aria-busy={status === "loading"}>
+              {status === "loading" && (
+                <>
+                  <span className="visually-hidden">{t("common.loading")}</span>
+                  {[100, 94, 98, 90, 60].map((width) => <div key={width} className="place-skeleton place-skeleton-line" style={{ width: `${width}%` }} />)}
+                </>
+              )}
+              {status === "error" && <p className="place-note">{t("wikiInfo.notFound")}</p>}
+              {summary?.paragraphs.map((paragraph, index) => <p key={index} className="place-reveal">{paragraph}</p>)}
+            </div>
+          )}
+          <a href={source} target="_blank" rel="noreferrer">
+            {external ? t("place.readAt", { site: new URL(place.url).hostname.replace(/^www\./, "") }) : t("place.readWikipedia")}
+            <BoxArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
       </div>
       <nav aria-label={t("place.nav")}>
         <button type="button" disabled={!previous} onClick={() => previous && onSelect(previous.id)}>

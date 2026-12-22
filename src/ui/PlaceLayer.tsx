@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { getCompare, subscribeCompare } from "../compare/compareStore";
+import { eraOf, getCompare, subscribeCompare } from "../compare/compareStore";
 import { getView, goTo, startDrag, subscribeView } from "../viewer/viewStore";
 import type { Place } from "./places";
 
@@ -40,7 +40,7 @@ const PlaceLayer = ({ places, selected, onSelect }: PlaceLayerProps): React.JSX.
     const update = () => {
       const { yaw, pitch, hfov, width, height } = getView();
       if (!width) return;
-      const { mode, today } = getCompare();
+      const { mode, from, to, mix } = getCompare();
       const scale = width / 2 / Math.tan((hfov * rad) / 2);
       const sin = Math.sin(pitch * rad);
       const cos = Math.cos(pitch * rad);
@@ -56,7 +56,8 @@ const PlaceLayer = ({ places, selected, onSelect }: PlaceLayerProps): React.JSX.
         const x = width / 2 + (across / depth) * scale;
         const y = height / 2 - ((Math.sin(elevation) * cos - ahead * sin) / depth) * scale;
         const behind = depth < 0.05;
-        const era = (mode === "fade" ? today > 0.5 : today === 1 || (today > 0 && x / width > 1 - today)) ? "today" : "past";
+        const second = mode === "fade" ? mix > 0.5 : mix === 1 || (mix > 0 && x / width > 1 - mix);
+        const era = eraOf(second ? to : from);
         const hidden = behind || (place.seen !== undefined && place.seen !== era);
         element.style.visibility = hidden ? "hidden" : "";
         if (hidden) return;

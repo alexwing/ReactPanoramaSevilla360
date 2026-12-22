@@ -1,4 +1,4 @@
-/* La capa de «hoy» va dentro del visor, entre su lienzo y el margen, y no recibe el ratón */
+/* La capa de la segunda vista va dentro del visor, entre su lienzo y el margen, y no recibe el ratón */
 .compare-layer {
   position: absolute;
   inset: 0;

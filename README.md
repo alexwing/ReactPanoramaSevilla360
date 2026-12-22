@@ -2,7 +2,7 @@
 
 Experiencia panorámica 360 del Guadalquivir a su paso por Sevilla, reconstruida a partir de las fotografías históricas tomadas por Jean Laurent hacia 1866.
 
-El proyecto muestra varias versiones del panorama, permite cambiar de idioma, compararlo con la vista de hoy, activar u ocultar los lugares y abrir la ficha de cada uno con la entradilla de Wikipedia.
+El proyecto muestra varias versiones del panorama, permite cambiar de idioma, comparar dos vistas cualesquiera (color, blanco y negro, original y hoy), activar u ocultar los lugares y abrir la ficha de cada uno con la entradilla de Wikipedia.
 
 ![Sevilla 360](./public/ogimage.jpg)
 
@@ -69,11 +69,11 @@ npm run typecheck  # validación TypeScript sin emitir archivos
 `-- src/
     |-- App.tsx             # escenas y composición de la interfaz
     |-- ui/                 # cabecera, mandos, tira de orientación, rótulos y ficha de lugar
-    |-- compare/            # estado y línea de la comparación con hoy
+    |-- compare/            # estado y línea de la comparación entre vistas
     |-- components/         # panorama, diálogos y tema
     |-- i18n/               # traducciones
     |-- services/           # configuración y APIs
-    |-- viewer/             # fachada propia sobre Pannellum: cámara, bordes y capa de hoy
+    |-- viewer/             # fachada propia sobre Pannellum: cámara, bordes y segunda vista
     `-- styles/app.css      # estilos y colores de los dos temas
 ```
 
@@ -177,9 +177,9 @@ El generador escribe también `src/images/tira-color.webp` y `tira-hoy.webp`, la
 
 Teclado: flechas o WASD para moverse, `+` y `-` para el zoom, tabulador para recorrer los lugares, Intro para abrir la ficha y Escape para cerrarla.
 
-## Comparador con la vista actual
+## Comparador
 
-El deslizador inferior pasa de la foto de hacia 1866 a la vista de hoy, en modo cortina o fundido, con cualquiera de las tres versiones. `src/viewer/TodayLayer.tsx` monta un segundo Pannellum cuyo lienzo se dibuja con la misma cámara que el principal; no descarga nada hasta que se mueve el deslizador. Los lugares que ya no existen se ocultan donde se ve la foto actual. La barra espaciadora pasa de una a otra.
+El deslizador inferior pasa de una vista a otra, en modo cortina o fundido. Al abrir, la cortina está en el centro, con color a la izquierda y hoy a la derecha. Las dos se eligen a sus lados entre color, blanco y negro, original y hoy; si se elige la que ya está en el otro lado, se intercambian. En cortina cada desplegable manda en su lado de la foto y el botón del deslizador va a la par de la línea; en fundido se acerca a la vista que más se ve. `src/viewer/CompareLayer.tsx` monta un segundo Pannellum cuyo lienzo se dibuja con la misma cámara que el principal. Los lugares se rotulan solo donde se ve su época. La barra espaciadora pasa de una a otra.
 
 ## Radar
 

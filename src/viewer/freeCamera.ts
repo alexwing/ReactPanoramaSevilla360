@@ -1,4 +1,4 @@
-import type { RawViewer } from "./TodayLayer";
+import type { RawViewer } from "./CompareLayer";
 import { maxVerticalFov, photoEdges, zoomRange } from "./photoFrame";
 
 const rad = Math.PI / 180;

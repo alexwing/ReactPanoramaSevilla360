@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { useCompare } from "../compare/compareStore";
+import { useCompare, type ViewId } from "../compare/compareStore";
 import pastStrip from "../images/tira-color.webp";
 import todayStrip from "../images/tira-hoy.webp";
 import { getView, goTo, subscribeView } from "../viewer";
@@ -16,15 +16,15 @@ const bearings = [
 const percent = (yaw: number) => (yaw / photoFrame.haov + 0.5) * 100;
 const clamp = (value: number) => Math.min(photoEdges.yaw, Math.max(-photoEdges.yaw, value));
 
-interface HorizonStripProps {
-  places: Place[];
-  gray: boolean;
-}
+const stripOf = (view: ViewId) => ({
+  src: view === "hoy" ? todayStrip : pastStrip,
+  className: view === "bn" || view === "original" ? "strip-gray" : "",
+});
 
 /** Tira con el panorama entero: enseña hacia dónde se mira y lleva a cualquier punto. */
-const HorizonStrip = ({ places, gray }: HorizonStripProps): React.JSX.Element => {
+const HorizonStrip = ({ places }: { places: Place[] }): React.JSX.Element => {
   const { t } = useTranslation();
-  const { today } = useCompare();
+  const { from, to, mix } = useCompare();
   const stripRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const grab = useRef<number | null>(null);
@@ -85,8 +85,8 @@ const HorizonStrip = ({ places, gray }: HorizonStripProps): React.JSX.Element =>
           goTo({ yaw: yaw + step }, 250);
         }}
       >
-        <img src={pastStrip} alt="" draggable={false} className={gray ? "strip-gray" : ""} />
-        {today > 0 && <img src={todayStrip} alt="" draggable={false} style={{ opacity: today }} />}
+        <img {...stripOf(from)} alt="" draggable={false} />
+        {mix > 0 && <img {...stripOf(to)} alt="" draggable={false} style={{ opacity: mix }} />}
         {places.map((place) => (
           <i key={place.id} className={place.seen ? `tick-${place.seen}` : ""} style={{ left: `${percent(place.yaw)}%` }} />
         ))}
