@@ -10,7 +10,7 @@ export default defineConfig({
       includeAssets: ["favicon.ico", "logo192.png", "logo512.png", "robots.txt"],
       manifest: {
         short_name: "Sevilla360",
-        name: "Sevilla, cerca de 1870 (Jean Laurent)",
+        name: "Sevilla, hacia 1866 (Jean Laurent)",
         start_url: ".",
         display: "standalone",
         theme_color: "#000000",
