@@ -5,6 +5,8 @@ Uso:  python python/repaso_hoy.py   y después   python python/teselas.py hoy
 Parte de pano_actual.webp (museo interactivo, que no se modifica) y deja python/repaso/hoy.webp:
 - repone las escenas repintadas de la Nao Victoria (repaso/nao.jpg) y de la Maestranza, con la marquesina de una pieza (repaso/maestranza.jpg);
 - repone San Telmo, las torres de la Plaza de España y la de la Escuela de Arte (repaso/san_telmo.jpg) con piezas de una foto real hecha desde Triana (Commons, «Guadalquivir, Torre del Oro, Puente de San Telmo», de Ввласенко, CC BY 4.0), situadas por acimut y elevación y casadas con la foto de 1866;
+- repone la línea del Arenal entre la Maestranza y la Torre del Oro (repaso/arenal.png): caserío, Delegación de Hacienda, Coliseo España, Casa Emilia Scholtz y edificio Helvetia, con fotos reales llevadas a su planta (OpenStreetMap) y a su altura. Fotos de Commons: «Edificio prevision moneo 002» y «Ps colon a glez 2017001», de Anual (CC BY 3.0 y CC BY-SA 4.0); «Vue Ville depuis Tour Oro - 4», de Chabe01 (CC BY-SA 4.0); «Catedral desde la Torre del Oro», de Juanje Orío (CC BY-SA 2.0); «The cathedral and some roofs over Seville Spain» (CC0); la arboleda, de la foto de Ввласенко;
+- pone detrás de la Torre del Oro el edificio Cristina (repaso/cristina.png), con la foto «Paroramica del Paseo Cristóbal Colón 02», de Alberto-g-rovi (CC BY 4.0), en lugar de un Helvetia repetido;
 - rehace el tramo borroso del pretil de Triana con el contiguo, siguiendo sus dos aristas;
 - rehace el color del agua sin manchas y calcula los reflejos con la profundidad de cada punto de la orilla, conservando las ondas de la foto.
 """
@@ -16,6 +18,7 @@ V={'nao':(-13,-3.2,30),'maes':(-34.5,-0.6,22),'telmo':(67.6,0.1,18.5)}
 lee=lambda f,m=1:cv2.imdecode(np.fromfile(str(f),np.uint8),m)
 o=lee(PUB/'pano_actual.webp',-1).astype(np.float32);P,A=o[...,:3].copy(),o[...,3].copy();PH,PW=A.shape;K=PW/HF
 SKY=np.float32([240,215,205])
+ar=lee(D/'arenal.png',-1).astype(np.float32);ay,ax=1638,3779;P[ay:ay+ar.shape[0],ax:ax+ar.shape[1]]=ar[...,:3];A[ay:ay+ar.shape[0],ax:ax+ar.shape[1]]=ar[...,3]
 s1=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
 X,Y=np.meshgrid(np.arange(PW,dtype=np.float32),np.arange(PH,dtype=np.float32));AZ,EL=((X+.5)/PW-.5)*HF,(.5-(Y+.5)/PH)*VF+EC
 del X,Y
@@ -62,6 +65,8 @@ pon('maes','maestranza.jpg',(-45.2,-24.2,-6.3,5.2),.9,limpia_maes)
 def limpia_telmo(al):al[:150]=0
 def baja_telmo(im):im*=.97
 pon('telmo','san_telmo.jpg',(58.7,77.0,-4.2,5),.7,limpia_telmo,baja_telmo,False)
+# edificio Cristina (Almirante Lobo), detrás de la Torre del Oro
+cr=lee(D/'cristina.png',-1).astype(np.float32);cy,cx=1680,4722;P[cy:cy+cr.shape[0],cx:cx+cr.shape[1]]=cr[...,:3];A[cy:cy+cr.shape[0],cx:cx+cr.shape[1]]=cr[...,3]
 # el tramo del puente que asoma a la derecha, entre los árboles, también es de hormigón
 w=s1((AZ-81.25)/.12)*s1((84.13-AZ)/.05)*s1((-1.08-EL)/.05)*s1((EL+1.62)/.12);gris=P.mean(2,keepdims=True)
 w=(w*s1((22-(P.max(2)-P.min(2)))/12))[...,None];P[:]=P*(1-w)+np.minimum(gris*.55+88,215)*np.float32([.84,.98,1.03])*w
