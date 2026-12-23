@@ -11,6 +11,7 @@ Parte de pano_actual.webp (museo interactivo, que no se modifica) y deja python/
 - encaja el puente de Triana con el de la foto de 1866 (pilar, tablero y último arco), sin mover los edificios, que coinciden con las plantas y alturas del Catastro;
 - rehace el tramo borroso del pretil de Triana con el contiguo, siguiendo sus dos aristas;
 - pone encima la línea del horizonte afinada a doble resolución (repaso/horizonte.webp, con su peso en horizonte_peso.png): mismas plantas y alturas, detalle repintado; la iglesia del Sagrario y los pináculos de la catedral llevan la forma de la foto de Laurent, y el puente del Alamillo se dibuja con sus medidas;
+- pone la iglesia del Salvador (repaso/salvador.png) por detrás de los edificios y de la Nao: forma de la foto de Laurent, cúpula de azulejo en bandas azules y blancas. Asoma por el hueco de la calle, a -13°;
 - si existe repaso/hoy_ampliada.webp (hoy.webp ampliada 2x), deja además repaso/hoy_2x.webp, de 12288 px, que es la que se corta en teselas;
 - rehace el color del agua sin manchas y calcula los reflejos con la profundidad de cada punto de la orilla, conservando las ondas de la foto.
 """
@@ -162,7 +163,14 @@ F=np.interp(-el,[3,5,7,10,14,21],[.66,.62,.56,.46,.35,.25]).astype(np.float32)[.
 CUERPO=np.float32([76,108,97])
 n=CUERPO*(1-F)+R*F;n=n*(1+hp[...,None]/115)
 P[S]=base*(1-ag3)+np.clip(n,0,255)*ag3
-out=np.dstack([P,A]).clip(0,255).round().astype(np.uint8);cv2.imencode('.webp',out,[cv2.IMWRITE_WEBP_QUALITY,95])[1].tofile(str(D/'hoy.webp'))
+def detras(P,A,c,x,y):
+    """Pone la capa c (BGRA) por detrás de lo que ya hay."""
+    S=slice(y,y+len(c)),slice(x,x+c.shape[1]);a=A[S]/255;d=c[...,3]/255*(1-a);t=a+d
+    P[S]=np.where((t>.003)[...,None],(P[S]*a[...,None]+c[...,:3]*d[...,None])/np.maximum(t,.003)[...,None],P[S]);A[S]=t*255
+sv=np.zeros((124,184,4),np.float32);sv[1:123,1:182]=lee(D/'salvador.png',-1);SX,SY=5202,3382          # en la vista doble
+pm=sv.copy();pm[...,:3]*=sv[...,3:]/255;pm=cv2.resize(pm,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA);pm[...,:3]/=np.maximum(pm[...,3:]/255,.003)
+P1,A1=P.copy(),A.copy();detras(P1,A1,pm.clip(0,255),SX//2,SY//2)
+out=np.dstack([P1,A1]).clip(0,255).round().astype(np.uint8);cv2.imencode('.webp',out,[cv2.IMWRITE_WEBP_QUALITY,95])[1].tofile(str(D/'hoy.webp'))
 # ---- doble resolución
 if (D/'hoy_ampliada.webp').exists():
     G=lee(D/'hoy_ampliada.webp').astype(np.float32);A2=cv2.resize(A,(PW*2,PH*2),interpolation=cv2.INTER_CUBIC).clip(0,255);P2=cv2.resize(P,(PW*2,PH*2),interpolation=cv2.INTER_CUBIC)
@@ -174,4 +182,5 @@ if (D/'hoy_ampliada.webp').exists():
     ho=((l<95)|(q[...,1]-q[...,0]>32)).astype(np.uint8);ho=cv2.morphologyEx(ho,cv2.MORPH_OPEN,np.ones((3,3)));ce=cv2.dilate(ho,np.ones((31,31)));lib=(1-ce).astype(np.float32)
     n_=cv2.GaussianBlur(lib,(0,0),25);ref=cv2.GaussianBlur(q*lib[...,None],(0,0),25)/np.maximum(n_,1e-4)[...,None]
     t=np.clip((l-ref.mean(2)-3)/8,0,1)*(ce>0)*(q[...,1]-q[...,0]<22)*np.clip((n_-.02)/.05,0,1);t=cv2.GaussianBlur(t.astype(np.float32),(0,0),1)[...,None];P2[h]=q*(1-t)+ref*t
+    detras(P2,A2,sv,SX,SY)
     out=np.dstack([P2,A2]).clip(0,255).round().astype(np.uint8);cv2.imencode('.webp',out,[cv2.IMWRITE_WEBP_QUALITY,92])[1].tofile(str(D/'hoy_2x.webp'))
