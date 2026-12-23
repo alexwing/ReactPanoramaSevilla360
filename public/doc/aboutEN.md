@@ -57,4 +57,4 @@ Want to see the border? Choose “Black and white” and look down: where the im
 
 ## Thank you
 
-To **Javier Márquez**, a colleague at Cyan Animática, who joined and cleaned the plates from a better copy than mine. And to Jean Laurent, for climbing up to the rooftop that afternoon, or that morning.
+To **Santiago Márquez**, a colleague at Cyan Animática, who joined and cleaned the plates from a better copy than mine. And to Jean Laurent, for climbing up to the rooftop that afternoon, or that morning.

@@ -57,4 +57,4 @@ La comparación guarda una sorpresa bajo tus pies: donde la foto deja medirla, l
 
 ## Gracias
 
-A **Javier Márquez**, compañero en Cyan Animática, que unió y limpió las placas a partir de una copia mejor que la mía. Y a Jean Laurent, por subir aquella tarde, o aquella mañana, a la azotea.
+A **Santiago Márquez**, compañero en Cyan Animática, que unió y limpió las placas a partir de una copia mejor que la mía. Y a Jean Laurent, por subir aquella tarde, o aquella mañana, a la azotea.
