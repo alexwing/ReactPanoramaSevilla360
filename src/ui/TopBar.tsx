@@ -42,7 +42,8 @@ const TopBar = ({ placesVisible, radarVisible, onTogglePlaces, onToggleRadar, on
 
   useEffect(() => {
     document.documentElement.lang = i18n.language;
-  }, [i18n.language]);
+    document.title = t("common.share.title");
+  }, [i18n.language, t]);
 
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";

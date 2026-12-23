@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 /** Punto de interés, a partir de public/hotspots.json. */
 export interface Place {
@@ -13,11 +14,16 @@ export interface Place {
   gone: boolean;
   /** Los principales conservan el rótulo cuando no caben todos */
   main: boolean;
+  /** Texto propio en el idioma actual, para los lugares sin artículo de Wikipedia en él */
+  about?: string[];
 }
 
 interface Hotspot {
   id: string;
   text: string;
+  /** Solo si el nombre cambia en inglés */
+  textEn?: string;
+  about?: { es?: string[]; en?: string[] };
   yaw: number;
   pitch: number;
   URL: string;
@@ -27,28 +33,16 @@ interface Hotspot {
 }
 
 export const usePlaces = (): Place[] => {
-  const [places, setPlaces] = useState<Place[]>([]);
+  const { i18n } = useTranslation();
+  const lang = i18n.language.startsWith("es") ? "es" : "en";
+  const [hotspots, setHotspots] = useState<Hotspot[]>([]);
 
   useEffect(() => {
     let mounted = true;
     fetch("./hotspots.json")
       .then((response) => response.json())
-      .then((hotspots: Hotspot[]) => {
-        if (!mounted) return;
-        setPlaces(
-          hotspots
-            .map(({ id, text, yaw, pitch, URL, seen, gone, main }) => ({
-              id,
-              name: text,
-              yaw,
-              pitch,
-              url: URL,
-              seen,
-              gone: Boolean(gone),
-              main: Boolean(main),
-            }))
-            .sort((a, b) => a.yaw - b.yaw)
-        );
+      .then((items: Hotspot[]) => {
+        if (mounted) setHotspots(items);
       })
       .catch((error) => console.error("Error al leer hotspots.json", error));
     return () => {
@@ -56,5 +50,21 @@ export const usePlaces = (): Place[] => {
     };
   }, []);
 
-  return places;
+  return useMemo(
+    () =>
+      hotspots
+        .map(({ id, text, textEn, about, yaw, pitch, URL, seen, gone, main }) => ({
+          id,
+          name: (lang === "en" && textEn) || text,
+          yaw,
+          pitch,
+          url: URL,
+          seen,
+          gone: Boolean(gone),
+          main: Boolean(main),
+          about: about?.[lang],
+        }))
+        .sort((a, b) => a.yaw - b.yaw),
+    [hotspots, lang]
+  );
 };

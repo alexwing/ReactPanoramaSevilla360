@@ -5,9 +5,20 @@
     "pitch": 0,
     "yaw": -71.6,
     "text": "Almacén de maderas del Rey",
+    "textEn": "Royal Timber Warehouse",
     "URL": "https://tuguiadesevilla.com/antiguo-almacen-maderas-rey-sevilla/",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
-    "seen": "past"
+    "seen": "past",
+    "about": {
+      "es": [
+        "Aquí se guardaba la madera de la Corona. Los troncos bajaban flotando por el Guadalquivir desde los pinares de la sierra de Segura, se sacaban del agua junto al puente y se repartían entre los talleres y las fábricas reales de la ciudad.",
+        "El almacén dejó de usarse a mediados del siglo XIX, cuando el puente fijo y el ferrocarril cambiaron la forma de transportar la madera. El edificio sigue en pie entre las calles Arjona y Segura: en 1958 se le añadieron dos plantas de viviendas."
+      ],
+      "en": [
+        "This was where the Crown stored its timber. Logs floated down the Guadalquivir from the pine forests of the Sierra de Segura, were hauled out of the water beside the bridge and were shared out among the city's royal workshops and factories.",
+        "It fell out of use in the mid-19th century, when the fixed bridge and the railway changed the way timber travelled. The building still stands between Calle Arjona and Calle Segura; two floors of flats were added in 1958."
+      ]
+    }
   },
   {
     "id": "hotspot_2",
@@ -15,10 +26,21 @@
     "pitch": -1,
     "yaw": -65.7,
     "text": "Monumento a la Santísima Trinidad",
+    "textEn": "Holy Trinity Monument",
     "URL": "http://culturadesevilla.blogspot.com/2019/09/el-desaparecido-monumento-la-santisima.html",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "past",
-    "gone": true
+    "gone": true,
+    "about": {
+      "es": [
+        "Un gran pedestal con columnas, rematado por un grupo escultórico de la Trinidad, que adornaba el paseo junto al río. Lo proyectó a finales del siglo XVIII Félix Caraza, arquitecto mayor de la ciudad, dentro de la reforma de la orilla.",
+        "Se suele dar por derribado en 1868, durante la Revolución Gloriosa, y no queda ningún rastro de él. Que aparezca en pie en el panorama es una de las pistas para fechar las fotografías."
+      ],
+      "en": [
+        "A large pedestal with columns, topped by a sculpture of the Trinity, that adorned the riverside promenade. It was designed in the late 18th century by the city architect, Félix Caraza, as part of the remodelling of the riverbank.",
+        "It is usually said to have been pulled down in 1868, during Spain's Glorious Revolution, and no trace of it remains. The fact that it is still standing in the panorama is one of the clues used to date the photographs."
+      ]
+    }
   },
   {
     "id": "hotspot_3",
@@ -26,16 +48,23 @@
     "pitch": 0.7,
     "yaw": -53.8,
     "text": "Iglesia de San Vicente",
+    "textEn": "Church of San Vicente",
     "URL": "https://es.wikipedia.org/wiki/Iglesia_de_San_Vicente_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
-    "seen": "past"
+    "seen": "past",
+    "about": {
+      "en": [
+        "The church of San Vicente is a parish church in Seville's old town, in the neighbourhood that shares its name."
+      ]
+    }
   },
   {
     "id": "hotspot_4",
     "type": "info",
-    "pitch": 1.6,
-    "yaw": -44.7,
+    "pitch": 1.8,
+    "yaw": -44.8,
     "text": "Iglesia de Santa María Magdalena",
+    "textEn": "Church of Santa María Magdalena",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Iglesia_de_Santa_Mar%C3%ADa_Magdalena_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
@@ -46,8 +75,16 @@
     "pitch": 1.5,
     "yaw": -42,
     "text": "Torre de Don Fadrique",
+    "textEn": "Tower of Don Fadrique",
     "URL": "https://es.wikipedia.org/wiki/Torre_de_Don_Fadrique_(Sevilla)",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "past",
+    "about": {
+      "en": [
+        "A military tower in the grounds of the convent of Santa Clara, inside the old city walls. It was built on the orders of Prince Fadrique, son of Ferdinand III and brother of Alfonso X the Wise, as part of his residence in Seville.",
+        "It has been a listed national monument since 1931."
+      ]
+    }
   },
   {
     "id": "hotspot_6",
@@ -55,6 +92,7 @@
     "pitch": 0.9,
     "yaw": -36.3,
     "text": "Plaza de toros de Sevilla",
+    "textEn": "Seville Bullring",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Plaza_de_toros_de_Sevilla",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
@@ -65,9 +103,16 @@
     "pitch": 1.5,
     "yaw": -21.4,
     "text": "Iglesia de la Anunciación",
+    "textEn": "Church of the Annunciation",
     "URL": "https://es.wikipedia.org/wiki/Iglesia_de_la_Anunciaci%C3%B3n_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
-    "seen": "past"
+    "seen": "past",
+    "about": {
+      "en": [
+        "Built in the second half of the 16th century, this was the church of the Jesuits' house in Seville. When the order was expelled in the 18th century, it passed to the University of Seville. Since 1970 it has been the home of the Brotherhood of El Valle.",
+        "Its crypt holds the Pantheon of Illustrious Sevillians, where the poet Gustavo Adolfo Bécquer is buried."
+      ]
+    }
   },
   {
     "id": "hotspot_8",
@@ -75,6 +120,7 @@
     "pitch": 2.0,
     "yaw": -13,
     "text": "Iglesia del Salvador",
+    "textEn": "Church of El Salvador",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Iglesia_del_Salvador_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
@@ -85,8 +131,15 @@
     "pitch": 1.7,
     "yaw": -3.3,
     "text": "Iglesia de San Alberto",
+    "textEn": "Church of San Alberto",
     "URL": "https://es.wikipedia.org/wiki/Iglesia_de_San_Alberto_(Sevilla)",
-    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "about": {
+      "en": [
+        "The church of the former convent of San Alberto de Sicilia, founded in the 17th century by the Calced Carmelites, who also ran a college there.",
+        "The convent was confiscated by the state in 1835. Since 1877 the church has belonged to the Congregation of the Oratory of Saint Philip Neri."
+      ]
+    }
   },
   {
     "id": "hotspot_10",
@@ -94,6 +147,7 @@
     "pitch": 4.5,
     "yaw": 9.5,
     "text": "Catedral de Sevilla",
+    "textEn": "Seville Cathedral",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Catedral_de_Sevilla",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
@@ -104,6 +158,7 @@
     "pitch": 2.2,
     "yaw": 21.5,
     "text": "Iglesia y Hospital de la Caridad",
+    "textEn": "Church and Hospital of la Caridad",
     "URL": "https://es.wikipedia.org/wiki/Iglesia_y_Hospital_de_la_Caridad_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "past"
@@ -114,10 +169,17 @@
     "pitch": -1.6,
     "yaw": 21.5,
     "text": "Real Maestranza de Artillería",
+    "textEn": "Royal Artillery Arsenal",
     "URL": "https://es.wikipedia.org/wiki/Real_Maestranza_de_Artiller%C3%ADa_de_Sevilla",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "past",
-    "gone": true
+    "gone": true,
+    "about": {
+      "en": [
+        "The workshops where the army built and repaired gun carriages, wagons and other artillery equipment. They occupied part of the Royal Shipyards founded by Alfonso X.",
+        "The shipyards were declared a historic monument in 1969, and the Artillery Arsenal was listed in 1985."
+      ]
+    }
   },
   {
     "id": "hotspot_13",
@@ -125,10 +187,16 @@
     "pitch": 0.1,
     "yaw": 30.6,
     "text": "Aduana de Sevilla",
+    "textEn": "Seville Customs House",
     "URL": "https://es.wikipedia.org/wiki/Aduana_de_Sevilla",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "past",
-    "gone": true
+    "gone": true,
+    "about": {
+      "en": [
+        "The customs house, where goods arriving in the city were inspected and taxed. Its importance grew from the 16th century onwards, when it collected the duty on merchandise from the Americas, known as the almojarifazgo de Indias."
+      ]
+    }
   },
   {
     "id": "hotspot_14",
@@ -136,6 +204,7 @@
     "pitch": 1,
     "yaw": 32.5,
     "text": "Real Alcázar",
+    "textEn": "Royal Alcázar",
     "URL": "https://es.wikipedia.org/wiki/Real_Alc%C3%A1zar_de_Sevilla",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "past"
@@ -156,6 +225,7 @@
     "pitch": 0.1,
     "yaw": 50.1,
     "text": "Real Fábrica de Tabacos",
+    "textEn": "Royal Tobacco Factory",
     "URL": "https://es.wikipedia.org/wiki/Real_F%C3%A1brica_de_Tabacos_de_Sevilla",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "past"
@@ -176,10 +246,17 @@
     "pitch": -2.8,
     "yaw": 62.5,
     "text": "Desembocadura del Tagarete",
+    "textEn": "Mouth of the Tagarete",
     "URL": "https://es.wikipedia.org/wiki/Tagarete_(arroyo)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "past",
-    "gone": true
+    "gone": true,
+    "about": {
+      "en": [
+        "The Tagarete was a stream that rose in the hills between El Viso and Carmona and flowed into the Guadalquivir here, beside the Torre del Oro.",
+        "It was diverted in several stages to protect the city from flooding. Today what remains of its old urban course runs underground, except for a short stretch recreated in Miraflores Park."
+      ]
+    }
   },
   {
     "id": "hotspot_19",
@@ -187,6 +264,7 @@
     "pitch": 1,
     "yaw": 73.1,
     "text": "Palacio de San Telmo",
+    "textEn": "San Telmo Palace",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Palacio_de_San_Telmo",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info"
@@ -197,10 +275,17 @@
     "pitch": 1.6,
     "yaw": 94.7,
     "text": "Convento de los Remedios",
+    "textEn": "Convent of Los Remedios",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Convento_de_los_Remedios_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
-    "seen": "past"
+    "seen": "past",
+    "about": {
+      "en": [
+        "The convent of Our Lady of Los Remedios was founded in the 16th century by the Discalced Carmelites. It was confiscated by the state in 1835.",
+        "Between 1999 and 2020 it housed Seville's Carriage Museum."
+      ]
+    }
   },
   {
     "id": "hotspot_21",
@@ -208,6 +293,7 @@
     "pitch": 3.1,
     "yaw": 19.5,
     "text": "Teatro de la Maestranza",
+    "textEn": "Maestranza Theatre",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Teatro_de_la_Maestranza",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
@@ -219,9 +305,16 @@
     "pitch": -2.0,
     "yaw": -64,
     "text": "Monumento a la Tolerancia",
+    "textEn": "Monument to Tolerance",
     "URL": "https://es.wikipedia.org/wiki/Monumento_a_la_tolerancia",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
-    "seen": "today"
+    "seen": "today",
+    "about": {
+      "en": [
+        "A monumental sculpture by Eduardo Chillida (1924–2002) on the Muelle de la Sal, between Paseo de Colón, the Triana bridge and the river. It was unveiled in 1992, the year of the Seville World's Fair, and was paid for by the Amigos de Sefarad foundation.",
+        "It recalls the edict of 1492 by which the Catholic Monarchs expelled the Jews from their kingdoms."
+      ]
+    }
   },
   {
     "id": "hotspot_23",
@@ -229,6 +322,7 @@
     "pitch": -1.3,
     "yaw": 70.5,
     "text": "Puente de San Telmo",
+    "textEn": "San Telmo Bridge",
     "main": true,
     "URL": "https://es.wikipedia.org/wiki/Puente_de_San_Telmo",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
@@ -250,7 +344,25 @@
     "pitch": 1.9,
     "yaw": 75.7,
     "text": "Escuela de Arte (Pabellón de Chile)",
+    "textEn": "School of Art (Chilean Pavilion)",
     "URL": "https://es.wikipedia.org/wiki/Pabell%C3%B3n_de_Chile_en_la_Exposici%C3%B3n_de_1929",
+    "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
+    "seen": "today",
+    "about": {
+      "en": [
+        "Chile's pavilion for the 1929 Ibero-American Exposition, designed by the Chilean architect Juan Martínez Gutiérrez. Its avant-garde style stood out among pavilions that mostly looked to the past.",
+        "Since the 1970s it has housed Seville's public School of Art."
+      ]
+    }
+  },
+  {
+    "id": "hotspot_26",
+    "type": "info",
+    "pitch": 2.0,
+    "yaw": -43.55,
+    "text": "Puente del Alamillo",
+    "textEn": "Alamillo Bridge",
+    "URL": "https://es.wikipedia.org/wiki/Puente_del_Alamillo_(Sevilla)",
     "cssClass": "pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-info pnlm-pointer pnlm-tooltip wiki-info",
     "seen": "today"
   }

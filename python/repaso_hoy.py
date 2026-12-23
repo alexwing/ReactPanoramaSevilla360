@@ -7,7 +7,11 @@ Parte de pano_actual.webp (museo interactivo, que no se modifica) y deja python/
 - repone San Telmo, las torres de la Plaza de España y la de la Escuela de Arte (repaso/san_telmo.jpg) con piezas de una foto real hecha desde Triana (Commons, «Guadalquivir, Torre del Oro, Puente de San Telmo», de Ввласенко, CC BY 4.0), situadas por acimut y elevación y casadas con la foto de 1866;
 - repone la línea del Arenal entre la Maestranza y la Torre del Oro (repaso/arenal.png): caserío, Delegación de Hacienda, Coliseo España, Casa Emilia Scholtz y edificio Helvetia, con fotos reales llevadas a su planta (OpenStreetMap) y a su altura. Fotos de Commons: «Edificio prevision moneo 002» y «Ps colon a glez 2017001», de Anual (CC BY 3.0 y CC BY-SA 4.0); «Vue Ville depuis Tour Oro - 4», de Chabe01 (CC BY-SA 4.0); «Catedral desde la Torre del Oro», de Juanje Orío (CC BY-SA 2.0); «The cathedral and some roofs over Seville Spain» (CC0); la arboleda, de la foto de Ввласенко;
 - pone detrás de la Torre del Oro el edificio Cristina (repaso/cristina.png), con la foto «Paroramica del Paseo Cristóbal Colón 02», de Alberto-g-rovi (CC BY 4.0), en lugar de un Helvetia repetido;
+- rehace la línea entre el puente de Triana y la plaza de toros (repaso/puente_plaza.png) con fotos reales llevadas a la planta y altura del Catastro: bloque blanco de la calle Arjona, edificios de balcones oscuros, edificio de piedra gris, casas de la esquina de Adriano, El Patio Sevillano y casa de la Real Maestranza. Fotos de Commons: «El Guadalquivir y el Paseo de las Delicias (9921074166)», de Emilio J. Rodríguez Posada (CC BY-SA 2.0); «Monumento a la Tolerancia de Chillida», de CarlosVdeHabsburgo (CC BY-SA 4.0); «Embankment in El Arenal, Seville» (CC BY 4.0) y «The Guadalquivir embankment in Seville. Spain» (CC BY-SA 3.0), de Ввласенко; «Casa de la Real Maestranza», de Gzzz (CC BY-SA 4.0);
+- encaja el puente de Triana con el de la foto de 1866 (pilar, tablero y último arco), sin mover los edificios, que coinciden con las plantas y alturas del Catastro;
 - rehace el tramo borroso del pretil de Triana con el contiguo, siguiendo sus dos aristas;
+- pone encima la línea del horizonte afinada a doble resolución (repaso/horizonte.webp, con su peso en horizonte_peso.png): mismas plantas y alturas, detalle repintado; la iglesia del Sagrario y los pináculos de la catedral llevan la forma de la foto de Laurent, y el puente del Alamillo se dibuja con sus medidas;
+- si existe repaso/hoy_ampliada.webp (hoy.webp ampliada 2x), deja además repaso/hoy_2x.webp, de 12288 px, que es la que se corta en teselas;
 - rehace el color del agua sin manchas y calcula los reflejos con la profundidad de cada punto de la orilla, conservando las ondas de la foto.
 """
 import cv2,numpy as np,math
@@ -20,6 +24,28 @@ o=lee(PUB/'pano_actual.webp',-1).astype(np.float32);P,A=o[...,:3].copy(),o[...,3
 SKY=np.float32([240,215,205])
 ar=lee(D/'arenal.png',-1).astype(np.float32);ay,ax=1638,3779;P[ay:ay+ar.shape[0],ax:ax+ar.shape[1]]=ar[...,:3];A[ay:ay+ar.shape[0],ax:ax+ar.shape[1]]=ar[...,3]
 s1=lambda t:np.clip(t,0,1)**2*(3-2*np.clip(t,0,1))
+def puente():
+    """Lleva el puente de Triana a los apoyos de la foto de 1866: pilar en -85,1°, tablero en -1,0° y arranque del último arco en -79,45° (vano de 43,7 m de OSM)."""
+    sx=lambda a:(a/HF+.5)*PW-.5;sy=lambda e:(.5-(e-EC)/VF)*PH-.5
+    x0,x1,y0,y1=int(sx(-88)),int(sx(-75)),int(sy(.6)),int(sy(-4))
+    X,Y=np.meshgrid(np.arange(x0,x1),np.arange(y0,y1));az,el=((X+.5)/PW-.5)*HF,(.5-(Y+.5)/PH)*VF+EC
+    p=P[y0:y1,x0:x1].copy();r=lambda x,y:cv2.remap(p,(x-x0).astype(np.float32),(y-y0).astype(np.float32),cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REPLICATE)
+    # tejados de delante: no se mueven (arista en grados)
+    teja=np.interp(az,[-87.42,-86.40,-85.62,-84.55,-83.4],[-1.93,-1.90,-2.66,-3.25,-4]);casa=az<np.where(el>-.72,-86.90,-87.03)
+    fijo=(el<teja)|casa
+    a=np.interp(az,[-88,-87.02,-86.0,-85.36,-84.9,-79.45,-78.9,-75.6,-74],[-88,-87.02,-86.3,-85.66,-85.2,-80.42,-79.5,-75.6,-74])
+    k=s1((el+3.7)/.8);a=az+(a-az)*k
+    e=np.interp(el,[-4,-3.4,-2.72,-2.03,-.98,-.3,.6],[-4,-3.4,-2.70,-2.09,-1.09,-.3,.6]);e=el+(e-el)*s1((-76-az)/2)
+    # bajo la arista del tejado no hay foto: se toma lo primero que asoma a su derecha
+    lim=np.interp(e,[-4,-3.25,-2.66,-1.90],[-83.4,-84.55,-85.62,-86.40])+.10;a=np.where(e<-1.90,np.maximum(a,np.minimum(lim,az)),a)
+    q=r(sx(a),sy(e))
+    # por encima del pretil solo suben los peatones; farolas y copas del pilar van con él
+    a2=az-.30*s1((el-.1)/-.35)*s1((-83.3-az)/1.0)*s1((az+86.88)/.5);u=r(sx(a2),sy(e))
+    corte=np.interp(az,[-78.98,-78.9],[-.965,-.62])
+    w=s1((corte-el)/.05+.5)[...,None];o=u*(1-w)+q*w
+    o=np.where(fijo[...,None],p,o);f=cv2.GaussianBlur(fijo.astype(np.float32),(0,0),.6)[...,None];o=np.where((f>0)&(f<1),o*(1-f)+p*f,o)
+    ok=(A[y0:y1,x0:x1]>250)[...,None]&(el<.35)[...,None];P[y0:y1,x0:x1]=np.where(ok,np.clip(o,0,255),p)
+puente()
 X,Y=np.meshgrid(np.arange(PW,dtype=np.float32),np.arange(PH,dtype=np.float32));AZ,EL=((X+.5)/PW-.5)*HF,(.5-(Y+.5)/PH)*VF+EC
 del X,Y
 def a_px(n):
@@ -67,6 +93,8 @@ def baja_telmo(im):im*=.97
 pon('telmo','san_telmo.jpg',(58.7,77.0,-4.2,5),.7,limpia_telmo,baja_telmo,False)
 # edificio Cristina (Almirante Lobo), detrás de la Torre del Oro
 cr=lee(D/'cristina.png',-1).astype(np.float32);cy,cx=1680,4722;P[cy:cy+cr.shape[0],cx:cx+cr.shape[1]]=cr[...,:3];A[cy:cy+cr.shape[0],cx:cx+cr.shape[1]]=cr[...,3]
+# línea entre el puente de Triana y la plaza de toros
+pp=lee(D/'puente_plaza.png',-1).astype(np.float32);py,px=1654,369;P[py:py+pp.shape[0],px:px+pp.shape[1]]=pp[...,:3];A[py:py+pp.shape[0],px:px+pp.shape[1]]=pp[...,3]
 # el tramo del puente que asoma a la derecha, entre los árboles, también es de hormigón
 w=s1((AZ-81.25)/.12)*s1((84.13-AZ)/.05)*s1((-1.08-EL)/.05)*s1((EL+1.62)/.12);gris=P.mean(2,keepdims=True)
 w=(w*s1((22-(P.max(2)-P.min(2)))/12))[...,None];P[:]=P*(1-w)+np.minimum(gris*.55+88,215)*np.float32([.84,.98,1.03])*w
@@ -85,6 +113,14 @@ def pretil():
     e=sup(a)-t*(sup(a)-inf(a));q=cv2.remap(p0,((a/HF+.5)*PW-.5).astype(np.float32),((.5-(e-EC)/VF)*PH-.5).astype(np.float32),cv2.INTER_CUBIC)
     w=s1(np.minimum(AZ-44.6,51.0-AZ)/.6)*s1((t+.18)/.1)*s1((1.22-t)/.12);P[:]=P*(1-w[...,None])+q*w[...,None]
 pretil()
+# ---- línea del horizonte afinada al doble de resolución (repaso/horizonte.webp): aquí entra reducida, para que el agua refleje lo que hay
+hz=lee(D/'horizonte.webp',-1).astype(np.float32);hp_=lee(D/'horizonte_peso.png',0).astype(np.float32)/255;HY=1560
+def mete(P,A,c,w,y):
+    """Mezcla la franja c (BGRA) con peso w en P y A a partir de la fila y, con el color ponderado por su alfa."""
+    S=slice(y,y+len(c));a0=A[S]/255*(1-w);a1=c[...,3]/255*w;t=a0+a1
+    P[S]=np.where((t>.003)[...,None],(P[S]*a0[...,None]+c[...,:3]*a1[...,None])/np.maximum(t,.003)[...,None],P[S]);A[S]=t*255
+pm=hz.copy();pm[...,:3]*=hz[...,3:]/255;pm=cv2.resize(pm,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA);pm[...,:3]/=np.maximum(pm[...,3:]/255,.003)
+mete(P,A,pm.clip(0,255),np.minimum(cv2.resize(hp_,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA)*4,1),HY)
 # ---- agua
 m=cv2.resize(lee(PUB/'pano_actual_agua.png',0),(PW,PH),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255
 izq=np.clip((AZ+70)/17,.02,1);agua=np.clip(m/izq,0,1)*s1((AZ+69)/9)
@@ -126,4 +162,16 @@ F=np.interp(-el,[3,5,7,10,14,21],[.66,.62,.56,.46,.35,.25]).astype(np.float32)[.
 CUERPO=np.float32([76,108,97])
 n=CUERPO*(1-F)+R*F;n=n*(1+hp[...,None]/115)
 P[S]=base*(1-ag3)+np.clip(n,0,255)*ag3
-out=np.dstack([P,A]).clip(0,255).round().astype(np.uint8);cv2.imencode('.webp',out,[cv2.IMWRITE_WEBP_QUALITY,92])[1].tofile(str(D/'hoy.webp'))
+out=np.dstack([P,A]).clip(0,255).round().astype(np.uint8);cv2.imencode('.webp',out,[cv2.IMWRITE_WEBP_QUALITY,95])[1].tofile(str(D/'hoy.webp'))
+# ---- doble resolución
+if (D/'hoy_ampliada.webp').exists():
+    G=lee(D/'hoy_ampliada.webp').astype(np.float32);A2=cv2.resize(A,(PW*2,PH*2),interpolation=cv2.INTER_CUBIC).clip(0,255);P2=cv2.resize(P,(PW*2,PH*2),interpolation=cv2.INTER_CUBIC)
+    y=PH*2-len(G);b=lambda i:cv2.GaussianBlur(i,(0,0),9);P2[y:]=np.clip(G+b(P2[y:]-G),0,255)       # detalle de la ampliada, color de la vista
+    w=np.minimum(hp_*4,1);k=np.zeros((PH,PW),np.float32);k[S]=ag;w=w*(1-cv2.resize(k,(PW*2,PH*2),interpolation=cv2.INTER_LINEAR)[HY*2:HY*2+len(w)])
+    mete(P2,A2,hz,w,HY*2)
+    # halo claro de la arboleda sobre el agua, a la derecha: toma el color del agua que lo rodea
+    h=(slice(int((.5-(-3.5-EC)/VF)*PH*2),int((.5-(-11-EC)/VF)*PH*2)),slice(int((54.5/HF+.5)*PW*2),int((62/HF+.5)*PW*2)));q=P2[h];l=q.mean(2)
+    ho=((l<95)|(q[...,1]-q[...,0]>32)).astype(np.uint8);ho=cv2.morphologyEx(ho,cv2.MORPH_OPEN,np.ones((3,3)));ce=cv2.dilate(ho,np.ones((31,31)));lib=(1-ce).astype(np.float32)
+    n_=cv2.GaussianBlur(lib,(0,0),25);ref=cv2.GaussianBlur(q*lib[...,None],(0,0),25)/np.maximum(n_,1e-4)[...,None]
+    t=np.clip((l-ref.mean(2)-3)/8,0,1)*(ce>0)*(q[...,1]-q[...,0]<22)*np.clip((n_-.02)/.05,0,1);t=cv2.GaussianBlur(t.astype(np.float32),(0,0),1)[...,None];P2[h]=q*(1-t)+ref*t
+    out=np.dstack([P2,A2]).clip(0,255).round().astype(np.uint8);cv2.imencode('.webp',out,[cv2.IMWRITE_WEBP_QUALITY,92])[1].tofile(str(D/'hoy_2x.webp'))

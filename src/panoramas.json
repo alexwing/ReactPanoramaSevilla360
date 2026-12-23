@@ -19,8 +19,8 @@
   },
   "hoy": {
     "basePath": "./360photo-v2/hoy",
-    "maxLevel": 4,
-    "cubeResolution": 3712,
-    "version": "cc58eca7"
+    "maxLevel": 5,
+    "cubeResolution": 7424,
+    "version": "a0dda096"
   }
 }

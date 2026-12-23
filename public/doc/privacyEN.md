@@ -1,6 +1,6 @@
 **General Description:**
 
-This website (`sevilla360.mappuzzle.xyz`) is an educational and cultural project by Alejandro Aranda, part of the MapPuzzle ecosystem. It presents in a 360° panoramic viewer the historic photographs taken by Jean Laurent around 1866 showing Seville and the Guadalquivir river. The application contains no ads and requires no sign-up.
+This website (`sevilla360.mappuzzle.xyz`) is an educational and cultural project by Alejandro Aranda, part of the MapPuzzle ecosystem. It presents in a 360° panoramic viewer the historic photographs taken by Jean Laurent around 1866 showing Seville and the Guadalquivir river. All images and texts are in the public domain or belong to the author. The application contains no ads and requires no sign-up.
 
 **1. Privacy Policy & Analytics:**
 

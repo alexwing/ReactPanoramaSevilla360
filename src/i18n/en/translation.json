@@ -15,7 +15,7 @@
   "info": {
     "share": "Share Seville, around 1866 (Jean Laurent)",
     "quote": "Seville, around 1866 (Jean Laurent) is an experimental website, a 360-degree panorama viewer of the city of Seville in the 19th century.",
-    "moreInfo": " More info in:",
+    "moreInfo": "More info in:",
     "github": "The project repository can be found at"
   },
   "wikiInfo": {
@@ -72,8 +72,8 @@
     "later": "Not yet built around 1866",
     "close": "Close",
     "nav": "Other places",
-    "external": "This place is described on an external page, in Spanish.",
-    "readAt": "Read it on {{site}}",
-    "readWikipedia": "Read the article on Wikipedia (CC BY-SA)"
+    "readAt": "Read more on {{site}} (in Spanish)",
+    "readWikipedia": "Read the article on Wikipedia (CC BY-SA)",
+    "readWikipediaEs": "Read the article on Wikipedia, in Spanish (CC BY-SA)"
   }
 }

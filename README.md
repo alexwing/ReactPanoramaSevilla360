@@ -122,7 +122,7 @@ Los puntos de interés se cargan desde:
 public/hotspots.json
 ```
 
-Cada uno se dibuja como un rótulo con su nombre y abre una ficha. Si la `URL` es de Wikipedia, la ficha trae la entradilla del artículo (en inglés cuando existe); si no, solo el enlace. `main: true` da prioridad al rótulo cuando no caben todos, `seen` limita el lugar a la época en la que se ve (`past`, hacia 1866; `today`, hoy; sin él, las dos) y `gone: true` marca lo que ha desaparecido, para que la ficha no lo confunda con lo que sigue en pie pero tapado.
+Cada uno se dibuja como un rótulo con su nombre y abre una ficha. Si la `URL` es de Wikipedia, la ficha trae la entradilla del artículo (en inglés cuando existe); si no, solo el enlace. `textEn` es el nombre en inglés, si cambia, y `about` (`es`, `en`) lleva párrafos propios para los lugares que no tienen artículo en ese idioma. `main: true` da prioridad al rótulo cuando no caben todos, `seen` limita el lugar a la época en la que se ve (`past`, hacia 1866; `today`, hoy; sin él, las dos) y `gone: true` marca lo que ha desaparecido, para que la ficha no lo confunda con lo que sigue en pie pero tapado.
 
 Ejemplo:
 

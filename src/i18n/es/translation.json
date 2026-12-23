@@ -14,7 +14,7 @@
   },
   "info": {
     "share": "Comparte Sevilla, hacia 1866 (Jean Laurent)",
-    "quote": "Sevilla, hacia 1866 (Jean Laurent) es un sitio web experimental, es un visor de panoramas de 360 grados de la ciudad de Sevilla en el siglo XIX.",
+    "quote": "Sevilla, hacia 1866 (Jean Laurent) es un visor experimental de panoramas de 360 grados de la ciudad de Sevilla en el siglo XIX.",
     "moreInfo": "Más información en:",
     "github": "Puede encontrar el repositorio del proyecto en"
   },
@@ -72,8 +72,8 @@
     "later": "Todavía no existía hacia 1866",
     "close": "Cerrar la ficha",
     "nav": "Otros lugares",
-    "external": "Este lugar se explica en una página externa.",
     "readAt": "Leer en {{site}}",
-    "readWikipedia": "Leer el artículo en Wikipedia (CC BY-SA)"
+    "readWikipedia": "Leer el artículo en Wikipedia (CC BY-SA)",
+    "readWikipediaEs": "Leer el artículo en Wikipedia (CC BY-SA)"
   }
 }
