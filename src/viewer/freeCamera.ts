@@ -126,9 +126,9 @@ export const attachFreeCamera = (viewer: RawViewer): (() => void) => {
   };
 
   const onMove = (event: PointerEvent) => {
-    if (event.pointerType !== "touch") return;
-    event.stopPropagation();
+    // Se escucha en toda la ventana: los dedos que no empezaron en el visor son de la cortina, el radar o la tira
     if (!fingers.has(event.pointerId)) return;
+    event.stopPropagation();
     const before = grip();
     fingers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     const after = grip();
@@ -144,9 +144,9 @@ export const attachFreeCamera = (viewer: RawViewer): (() => void) => {
   };
 
   const onUp = (event: PointerEvent) => {
-    if (event.pointerType !== "touch") return;
+    if (!fingers.delete(event.pointerId)) return;
     event.stopPropagation();
-    if (!fingers.delete(event.pointerId) || fingers.size > 0) return;
+    if (fingers.size > 0) return;
     if (performance.now() - lastMove > 80 || Math.hypot(speed.x, speed.y) < config.hfov * 0.05) return;
     run((seconds) => {
       moveBy(speed.x * seconds, speed.y * seconds);

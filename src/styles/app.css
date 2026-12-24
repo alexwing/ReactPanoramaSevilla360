@@ -729,8 +729,18 @@ body[data-bs-theme="dark"] .radar {
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.6);
 }
 
+/* Con el dedo hace falta más ancho para acertar en la línea */
+@media (pointer: coarse) {
+  .compare-line::after {
+    content: "";
+    position: absolute;
+    inset: 0 -8px;
+  }
+}
+
 .compare-grip {
   position: absolute;
+  z-index: 1;
   top: 58%;
   left: -12px;
   width: 44px;
@@ -944,7 +954,12 @@ body[data-bs-theme="dark"] .radar {
   }
 
   .caption h1 {
-    font-size: 20px;
+    font-size: 15px;
+  }
+
+  /* El autor ya sale en «Acerca de» */
+  .caption p {
+    display: none;
   }
 
   .tools {
@@ -965,7 +980,7 @@ body[data-bs-theme="dark"] .radar {
   .caption {
     align-self: flex-start;
     max-width: calc(100% - 58px);
-    padding: 6px 12px 7px;
+    padding: 5px 10px 6px;
   }
 
   .dock {
@@ -1020,7 +1035,7 @@ body[data-bs-theme="dark"] .radar {
 
   .radar {
     --radar-size: 116px;
-    top: calc(var(--gap) + 70px + env(safe-area-inset-top));
+    top: calc(var(--gap) + 36px + env(safe-area-inset-top));
   }
 
   .radar-large {
@@ -1068,13 +1083,21 @@ body[data-bs-theme="dark"] .radar {
     padding: 0 7px;
   }
 
+  .caption {
+    padding: 5px 10px 6px;
+  }
+
+  .caption h1 {
+    font-size: 15px;
+  }
+
   .caption p {
     display: none;
   }
 
   .radar {
     --radar-size: 116px;
-    top: calc(var(--gap) + 52px);
+    top: calc(var(--gap) + 36px);
   }
 
   .radar-large {
